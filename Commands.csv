@@ -1,0 +1,30 @@
+ls,"Lists files and directories in the current folder",2
+cd,"Changes the current working directory",2
+mkdir,"Creates a new directory",3
+pwd,"Displays the present working directory's path",1
+dmesg,"Displays messages from the kernel's ring buffer.",2
+rm,"Remove files and directories",2
+cp,"Copy files and directories.",2
+mv,"Move/rename files and directories.",2
+touch,"Create an empty file or update file timestamps.",2
+cat,"View the contents of a file.",2
+head,"Display the first few lines of a file.",2
+tail,"Display the last few lines of a file.",2
+ln,"Create links between files.",2
+find,"Search for files and directories.",2
+chmod,"Change file permissions.",2
+chown,"Change file ownership.",2
+chgrp,"Change group ownership.",2
+umask,"Set default file permissions.",2
+tar,"Create or extract archive files.",2
+gzip,"Compress files.",2
+zip,"Create compressed zip archives.",2
+ps,"Display running processes.",2
+top,"Monitor system processes in real-time.",2
+kill,"Terminate a process.",2
+pkill,"Terminate processes based on their name.",2
+pgrep,"List processes based on their name.",2
+grep,"used to search for specific patterns or regular expressions in text files or streams and display matching lines.",2
+uname,"Print system information.",2
+whoami,"Display current username.",2
+df,"Show disk space usage.",2
