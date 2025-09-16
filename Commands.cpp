@@ -225,39 +225,31 @@ void Commands::displayAllCommands() {
 // If that command exists, it will be removed. If it doesn't exists, it will return to menu.
 void Commands::removeCommand(){
     cout << "\n_____________________________REMOVE COMMAND______________________________\n" << endl;
+    
+    // Check if the list is empty or not
     Node<Questions>* current = questionsList.getHead();
     if(current == nullptr){
         cout << "The list is empty. There is nothing to remove.\n" << endl;
         return;
     }
+
+    // Display the list of the commands in the list so it is easier for the user to know what they want to delete
     cout<< "This is the list of Commands currently in the list:\n" << endl;
     displayAllCommands();
+
+    // Ask the user what they want to remove
     cout << "Enter the command you want to remove:\n" << endl;
     string remove;
     cin >> remove;
-    bool exists = false;
-    Node<Questions>* prev = nullptr;
-    current = questionsList.getHead();
 
-    while (current != nullptr) {
-        if (current->data.question == remove) {
-            if(prev == nullptr){
-                // This means we are removing the head
-                questionsList.setHead(current->next);
-            } else {
-                // In this case we are removing a node that is not the head
-                prev->next = current->next;
-            }
-            delete current;
-            cout << "This command exists in the list. \nRemoving from the list\n" << endl;
-            exists = true;
-            break;
-        }
-        prev = current;
-        current = current->next;
-    }
+    // Check if that command exist in the linkedlist and remove it.
+    bool exists = questionsList.remove(remove);
+
     if(exists == false){
         cout << "This command does not exist in the list.\n" << endl;
+    }else{
+        // If exists == true
+        cout << "This command exist in the list. Removing it\n" << endl;
     }
 }
 
