@@ -18,4 +18,5 @@ public:
     void displayAllCommands();
     void removeCommand();
     void save();
+    void reset();
 };

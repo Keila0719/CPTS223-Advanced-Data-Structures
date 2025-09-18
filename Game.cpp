@@ -75,6 +75,8 @@ void Game::newGame() {
     cout << "Enter your name:\n" << endl;
     cin >> name;
 
+    // Making sure to reset the game before playing a new game
+    command.reset();
     // Randomly select 20 unique commands for the user to answer *NO repeats
     // For each command, show the command name and show the 3 choices 1 correct and 2 incorrect
     point = command.questions();

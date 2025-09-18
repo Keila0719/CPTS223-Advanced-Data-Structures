@@ -68,8 +68,21 @@ int Commands::questions() {
     // We are going to loop until 20 questions are shown to the player
     for (int i = 0; i < max; i++) {
         current = questionsList.getHead();
+
         // Get a random number from 0 to index -1 so we can provide random questions to the user
         int randomNumber = rand() % index;
+
+        // We will also get the false description randomly from the linked list
+            int false1 = rand() % index;
+            int false2 = rand() % index;
+            
+
+        // Making sure there will not be any duplication with the correct answer or between the two false answers
+        while (false1 == false2 || false1 == randomNumber || false2 == randomNumber) {
+            false1 = rand() % index;
+            false2 = rand() % index;
+        }
+
         // We will go to the random question in the linked list
         while (randomNumber != 0) {
             randomNumber--;
@@ -84,17 +97,10 @@ int Commands::questions() {
             // SHow the question and the three options
             cout << "Question " << (i + 1) << ": " << "Choose the description that best describe the command shown: \n\t" << current->data.question << "\n" << endl;
 
-            // We will also get the false description randomly from the linked list
-            int false1 = rand() % index;
-            int false2 = rand() % index;
-            // Making sure there will not be any duplication with the correct answer or between the two false answers
-            while (false1 == false2 || false1 == randomNumber || false2 == randomNumber) {
-                false1 = rand() % index;
-                false2 = rand() % index;
-            }
             // Finding the two false description from the linked list
             Node<Questions>* currentFalse1 = questionsList.getHead();
             Node<Questions>* currentFalse2 = questionsList.getHead();
+
             while (false1 != 0) {
                 false1--;
                 currentFalse1 = currentFalse1->next;
@@ -261,4 +267,13 @@ void Commands::save(){
         current = current->next;
     }
     file.close();
+}
+
+// Making sure every node in the list has their bool as false for the next game
+void Commands::reset(){
+    Node<Questions>* current = questionsList.getHead();
+    while (current != nullptr){
+        current->data.used=false;
+        current = current->next;
+    }
 }
