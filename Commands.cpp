@@ -9,7 +9,6 @@ void Commands::loadQuestions() {
 
     string currentLine;
     string command;
-    string trash;
     string description;
     string score;
     ifstream file("Commands.csv");
