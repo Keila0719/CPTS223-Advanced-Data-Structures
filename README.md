@@ -2,14 +2,15 @@
 
 How to run the code:
     1.	Open WSL: If you don't have WSL, follow the Microsoft guide to install WSL.
-    2.	Install Build Tools: run the following in WSL to install the build tool.
-        a.	Sudo apt update
-        b.	Sudo apt install build-essential git
-    3.	Clone GitHub Repository: run the following in WSL
+    2.	Clone GitHub Repository: run the following in WSL
         a.	git clone https://github.com/WSU-CPTS-223/pa1-linux-game-Keila0719.git
         b.	Navigate into the cloned folder: cd repo-name
-    4.	Run the Program
-    a.	./main
+    3.	Install Build Tools: run the following in WSL to install the build tool.
+        a.	Sudo apt update
+        b.	Sudo apt install build-essential git
+    4. Change directory into the project folder
+    5. Run : make
+    6. Run the Program : ./main
 
 
 Summary of the program:
