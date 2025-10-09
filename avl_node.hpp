@@ -24,6 +24,8 @@ class avl_node{
     private:
         Key key;
         Value value;
+        int height;
+        int balance;
         avl_node* mpLeft;
         avl_node* mpRight;
 };
