@@ -1,5 +1,12 @@
-class iterator{
-    public:
+#include "avl_node.hpp"
 
-    private:
+class iterator{
+public:
+    iterator(avl_node* root);
+    iterator& operator++();
+    pair<const Key&, Value&> operator*();
+
+private:
+    avl_node* current;
+    stack<avl_node*> traversal_stack;
 };
