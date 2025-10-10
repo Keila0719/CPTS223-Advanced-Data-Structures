@@ -10,25 +10,32 @@ avl_map<Key, Value>::~avl_map(){
     destroy(root);
 }
 
+// Accessor to the private parse function: Parse key-value pair 
+template<typename Key, typename Value>
+void avl_map<Key, Value>::parse(ifstream& file, avl_map<Key, Value> avl_map, map<Key, Value> map, list<Key> zipList){
+    // Accessing the private insert function
+    root = parseMap(file, avl_map, map, zipList);
+}
+
 // Accessor to the private insert function: Inserts key-value pair 
 template<typename Key, typename Value>
 void avl_map<Key, Value>::insert(const Key& key, const Value& value){
     // Accessing the private insert function
-    root = insertNode(root, key, value);
+    root = insertMap(root, key, value);
 }
 
 // Accessor to the private insert function: Removes key-value pair 
 template<typename Key, typename Value>
 void avl_map<Key, Value>::erase(const Key& key){
     // Accessing the private erase function
-    root = eraseNode(root, key);
+    root = eraseMap(root, key);
 }
 
 // Accessor to the private insert function: Returns an iterator
 template<typename Key, typename Value>
 typename avl_map<Key, Value>::iterator find(const Key& key){
     // Accessing the private find function
-    root = find(root, key);
+    root = findMap(root, key);
 } 
 
 template<typename Key, typename Value>
@@ -44,7 +51,7 @@ typename avl_map<Key,Value>::iterator end(){
 // Private functions
 // This function will insert the new information into their corresponding spot recursively and balance the tree if needed
 template<typename Key, typename Value>
-avl_node<Key, Value>* avl_map<Key, Value>::insert(avl_node<Key,Value>* node, const Key& key, const Value& value){
+avl_node<Key, Value>* avl_map<Key, Value>::insertMap(avl_node<Key,Value>* node, const Key& key, const Value& value){
     // If current node is empty, we will return and insert the new informations there
     if(node == nullptr){
         return new avl_node<Key, Value>(key, value);
@@ -52,10 +59,10 @@ avl_node<Key, Value>* avl_map<Key, Value>::insert(avl_node<Key,Value>* node, con
 
     // Checking if where the node goes to the right or left
     if(key < node->key){ // if the key is less than current node key, we will recursive with left node
-        node->mpLeft = insert(node->left, key, value);
+        node->mpLeft = insertMap(node->left, key, value);
 
     }else if(key > node->key){ // if the key is greater than current knode ey, we will recursive with right node
-        node->mpRight = insert(node->right, key, value);
+        node->mpRight = insertMap(node->right, key, value);
 
     }else{ // if there is a duplicate return the current node and randomly select a different ZIP code
         node->value = value;
@@ -94,7 +101,7 @@ avl_node<Key, Value>* avl_map<Key, Value>::insert(avl_node<Key,Value>* node, con
 
 // delete the key-value pair inserted and balance the tree after 
 template<typename Key, typename Value>
-avl_node<Key,Value>* avl_map<Key,Value>::erase(avl_node<Key,Value>* node, const Key& key){
+avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, const Key& key){
     // If the node is empty, it will return nullptr
     if(node == nullptr){
         return nullptr;
@@ -159,7 +166,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::erase(avl_node<Key,Value>* node, const 
 }
 
 template<typename Key, typename Value>
-avl_node<Key,Value>* avl_map<Key,Value>::find(avl_node<Key, Value>* node, const Key& key){
+avl_node<Key,Value>* avl_map<Key,Value>::findMap(avl_node<Key, Value>* node, const Key& key){
     // If the node is empty, meaning couldn't find the node
     if(node == nullptr){
         // return nullptr indicating we couldn't find the node
@@ -168,10 +175,10 @@ avl_node<Key,Value>* avl_map<Key,Value>::find(avl_node<Key, Value>* node, const 
 
     // If node isn't found keep looking for the specific node recursively
     if(key < node->key){
-        find(node->mpLeft, key);
+        findMap(node->mpLeft, key);
 
     }else if(key > node-> key){
-        find(node->mpRight, key);
+        findMap(node->mpRight, key);
 
     }else(key == node->key){ // If found, return the node
         return node;

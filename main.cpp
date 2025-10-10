@@ -2,7 +2,7 @@
 #include "avl_map.hpp"
 #include "avl_node.hpp"
 #include "uscity.hpp"
-#include <list>
+#include "ParseInfo.hpp"
 
 
 /*
@@ -12,11 +12,12 @@ Class: CPT223 Fall 2025
 Date: 10-7-2025
 Discription:	
 */
-
+template<typename Key, typename Value>
 int main(void)
 {
     avl_map<Key, Value> avlMap;
     std::map<Key, Value> stlMap;
+    // This is where I'm going to store randomly selected 1000+ zips
     std::list<Key> zipList;
 
     // open file
@@ -29,5 +30,6 @@ int main(void)
     }
 
     // parse the information from the file
+    parseInfo(file, avlMap, stlMap, zipList);
     
 }

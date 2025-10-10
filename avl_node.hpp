@@ -1,6 +1,4 @@
 #pragma once
-#ifndef AVL_NODE
-#define AVL_NODE
 
 #include <iostream>
 #include <stack>
@@ -13,7 +11,6 @@ using namespace std;
 
 
 template<typename Key, typename Value>
-
 class avl_node{
     public:
         avl_node();
@@ -29,5 +26,3 @@ class avl_node{
         avl_node* mpLeft;
         avl_node* mpRight;
 };
-
-#endif
