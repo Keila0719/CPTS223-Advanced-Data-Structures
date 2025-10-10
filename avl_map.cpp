@@ -2,7 +2,7 @@
 
 //Constructor
 template<typename Key, typename Value>
-avl_map<Key, Value>::avl_map() : root(nullptr), node_count(0){}
+avl_map<Key, Value>::avl_map() : root(nullptr){}
 
 // Destructor
 template<typename Key, typename Value>
@@ -10,17 +10,11 @@ avl_map<Key, Value>::~avl_map(){
     destroy(root);
 }
 
-// Accessor to the private parse function: Parse key-value pair 
-template<typename Key, typename Value>
-void avl_map<Key, Value>::parse(ifstream& file, avl_map<Key, Value> avl_map, map<Key, Value> map, list<Key> zipList){
-    // Accessing the private insert function
-    root = parseMap(file, avl_map, map, zipList);
-}
-
 // Accessor to the private insert function: Inserts key-value pair 
 template<typename Key, typename Value>
 void avl_map<Key, Value>::insert(const Key& key, const Value& value){
     // Accessing the private insert function
+    // When we added a node, there might been a re-balancing so update root
     root = insertMap(root, key, value);
 }
 
@@ -28,24 +22,31 @@ void avl_map<Key, Value>::insert(const Key& key, const Value& value){
 template<typename Key, typename Value>
 void avl_map<Key, Value>::erase(const Key& key){
     // Accessing the private erase function
+    // When we erasing a node, there might been a re-balancing so update root
     root = eraseMap(root, key);
 }
 
 // Accessor to the private insert function: Returns an iterator
 template<typename Key, typename Value>
-typename avl_map<Key, Value>::iterator find(const Key& key){
-    // Accessing the private find function
-    root = findMap(root, key);
+typename avl_map<Key, Value>::iterator avl_map<Key, Value>::find(const Key& key) {
+    return iterator(findMap(root, key));
 } 
 
+// Gets the first element
 template<typename Key, typename Value>
-typename avl_map<Key,Value>::iterator begin(){
-
+typename avl_map<Key, Value>::iterator avl_map<Key, Value>::begin(){
+    avl_node<Key, Value>* current = root;
+    //go to the very left, the smallest value
+    while(current -> mpLeft){
+        current = current->mpLeft;
+    }
+    current = current->mpLeft;
+    return iterator(current);
 }
 
 template<typename Key, typename Value>
-typename avl_map<Key,Value>::iterator end(){
-
+typename avl_map<Key, Value>::iterator avl_map<Key, Value>::end(){
+    return iterator(nullptr);
 }
 
 // Private functions
@@ -103,39 +104,49 @@ avl_node<Key, Value>* avl_map<Key, Value>::insertMap(avl_node<Key,Value>* node, 
 template<typename Key, typename Value>
 avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, const Key& key){
     // If the node is empty, it will return nullptr
-    if(node == nullptr){
+    if(!node){
         return nullptr;
     }
     // Find the node with the same key
-    node = find(node, key);
-
-    // If the node user wants to erase doesn't exist foundNode will be nullptr
-    // In this case, we will return nullptr
-    if(node == nullptr){
-        return nullptr;
-    }else{ // If the node is found we will erase the node
-        // Check if there is a childnode to this found node
-        if(node->mpRight != nullptr || node->mpLeft){
-            avl_node* tempLeft = node->mpLeft;
-            avl_node* tempRight = node->mpRight;
-            if(tempLeft == nullptr){//If the left node is empty, it will make current node to the right node
-                // delete the current node
-                node(delete);
-                node == tempRight;
-            }else{ // otherwise, we will make the current node to the left node
-                //delete the current node
-                node(delete);
-                node == tempLeft;
-            } 
-
-        }else{// If there are no childnode
-            avl_node* erasingNode = node;
-            //delete the found node
+    if(key < node->key){
+        node->mpLeft = eraseMap(node->mpLeft, key);
+    }else if(key > node->key){
+        node->mpRight = eraseMap(node->mpRight, key);
+    }else{  // When key = node->key, when we find the same key node
+        // We will check if this node has 0, 1, or 2 childnode
+        if(!node->mpRight && node->mpLeft){
+            // This means only left childnode exists
+            // create a temp node so we can still return the childnode after deleting
+            avl_node<Key, Value>* tempNode = node->mpLeft;
             delete(node);
-            //In this case we don't need to balance the tree so return the erased node
-            return erasingNode;
-        }
+            return tempNode;
+        }else if (!node->mpLeft && node->mpRight){
+            // This means only right childnode exists
+            // create a temp node so we can still return the childnode after deleting
+            avl_node<Key, Value>* tempNode = node->mpRight;  
+            delete(node);
+            return tempNode;
+        }else if (!node->mpRight && !node->mpLeft){
+            // This means it has no child node
+            // so simply delete the current node
+            delete(node); 
+            return nullptr; 
+        }else{ 
+            // This means it has two child node
+            // When we have two child node, we will replace it's erased node using the next smallest node
+            avl_node<Key, Value>* tempNode = node->mpLeft;
+            // The next smallest node is placed at the very right of the left child so loop unitl it reaches the very right
+            while (tempNode->mpRight){
+                tempNode = tempNode->mpRight;
+            }
+            // Replace the information with the next smallest node
+            node->key = tempNode->key;
+            node->value = tempNode->value;
+            // After transfering the information, we will delete the next smallest node
+            node->mpLeft = eraseMap(node->mpLeft, tempNode->key);
+        } 
     }
+
     updateHeight(node);
     // get the balance
     int balance = getBalance(node);
@@ -180,7 +191,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::findMap(avl_node<Key, Value>* node, con
     }else if(key > node-> key){
         findMap(node->mpRight, key);
 
-    }else(key == node->key){ // If found, return the node
+    }else{ // If found, return the node
         return node;
     }    
 }
@@ -190,7 +201,7 @@ template<typename Key, typename Value>
 avl_node<Key, Value>* avl_map<Key,Value>::leftRotate(avl_node<Key, Value>* node){
     // Create a new node where it holds the left node
     // And re-organize the nodes so it can do the left rotation
-    avl_node* currentNode = node->mpleft;
+    avl_node<Key,Value>* currentNode = node->mpleft;
     node->mpLeft = currentNode->mpRight;
     currentNode->right = node;
 
@@ -206,7 +217,7 @@ template<typename Key, typename Value>
 avl_node<Key, Value>* avl_map<Key,Value>::rightRotate(avl_node<Key, Value>* node){
     // Create a new node where it holds the right node
     // And re-organize the nodes so it can do the left rotation
-    avl_node* currentNode = node->mpRight;
+    avl_node<Key, Value>* currentNode = node->mpRight;
     node->mpRight = currentNode->mpLeft;
     currentNode->left = node;
 
@@ -227,19 +238,23 @@ int avl_map<Key,Value>::getHeight(avl_node<Key, Value>* node){
 // return the balance of current node so we can get the information
 template<typename Key, typename Value>
 int avl_map<Key,Value>::getBalance(avl_node<Key, Value>* node){
-    return balance;
+    return node->balance;
 }
 
 // Updating the current node height.
 template<typename Key, typename Value>
 void updateHeight(avl_node<Key, Value>* node){
+    // if node is empty, return
+    if(!node){
+        return;
+    }
     // The height is found by max of right and left + 1 so making two int variable to find each height
     int rightHeight = getHeight(node->mpRight);
     int leftHeight = getHeight(node->mpLeft);
-    int currentHeight = max(rightHeight, leftHeight) + 1;
+    int currentHeight = std::max(rightHeight, leftHeight) + 1;
 
-    // Return the updated height
-    return currentHeight;
+    // Update the height
+    node->height = currentHeight;
 }
 
 // This will delete all nodes that is lower than the current node in the tree

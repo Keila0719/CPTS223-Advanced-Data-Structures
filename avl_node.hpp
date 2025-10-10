@@ -1,13 +1,24 @@
 #pragma once
 
 #include <iostream>
-#include <stack>
-#include <utility>
 #include <fstream>
+#include <sstream>
 #include <string>
+#include <list>
 #include <map>
+#include <vector>
+#include <algorithm>
+#include <random>
 
-using namespace std;
+using std::cin;
+using std::cout;
+using std::endl;
+using std::ifstream;
+using std::ofstream;
+using std::string;
+using std::getline;
+using std::stringstream;
+using std::string;
 
 
 template<typename Key, typename Value>

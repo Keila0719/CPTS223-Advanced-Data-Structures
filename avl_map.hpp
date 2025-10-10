@@ -1,3 +1,5 @@
+#pragma once
+
 #include "avl_node.hpp"
 #include "iterator.hpp"
 #include <list>

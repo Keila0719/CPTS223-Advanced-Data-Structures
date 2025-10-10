@@ -6,7 +6,7 @@ CXXFLAGS = -std=c++11 -Wall
 TARGET = game
 
 # Source files
-SRCS = main.cpp avl_map.cpp ParseInfo.cpp
+SRCS = main.cpp avl_map.cpp ParseInfo.cpp uscity.cpp
 
 # Build rule
 all: $(TARGET)

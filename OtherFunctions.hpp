@@ -13,7 +13,9 @@ using namespace std;
 using std::list;
 using std::map;
 
-class  parseInfo{    
+class  OtherFunctions{    
     public:
     void parse(ifstream& file, avl_map<int, uscity>& avl_map, map<int, uscity>& map, list<int>& zipList); 
+    void randomZips(list<int>& randomZipList, list<int>& zipList);
+    void compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList);
 };
