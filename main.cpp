@@ -4,6 +4,9 @@
 #include "uscity.hpp"
 #include "OtherFunctions.hpp"
 
+using namespace std;
+using std::map;
+using std::list;
 
 /*
 Programmer: Keila Holcombe
@@ -14,11 +17,11 @@ Discription:
 */
 int main()
 {
-    avl_map<int, uscity> avlMap;
-    std::map<int, uscity> stlMap;
+    avl_map<int, uscity> avlMap; 
+    map<int, uscity> stlMap;
     // This is where I'm going to store randomly selected 1000+ zips
-    std::list<int> zipList;
-
+    list<int> zipList;
+    
     // open file
     ifstream file("uszips.csv");
 
@@ -36,11 +39,12 @@ int main()
 
     //3. Randomly select 1000+ ZIP codes from the list
     // Get 1000+ random zip
-    std::list<int> randomZipList;
-    otherFunctions.randomZips(randomZipList, zipList);
+    list<int> randomZipList;
+    //otherFunctions.randomZips(randomZipList, zipList);
 
     //4. Measure lookup performance for both maps
     
     //5. Compare the performance and summarize findings
+    
     return 0;
 }

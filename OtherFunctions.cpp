@@ -6,13 +6,10 @@
 using namespace std;
 using namespace std::chrono;
 
-
-
-
 using std::getline;
 
 // THis function will parse through the file and insert the informations for each map and list
-void parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int, uscity>& map, list<int>& zipList){
+void OtherFunctions::parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int, uscity>& map, list<int>& zipList){
 	string currentLine;
 	// Skipping the headder line
 	getline(file,currentLine);
@@ -57,7 +54,7 @@ void parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int, uscity>& map, 
 		// For county_name
 		getline(ss, uscity.county_Name, ',');
 		// For county_weights
-		getline(ss, uscity.county_Weights, ',');
+		getline(ss, uscity.county_Weights, '}');
 		// For county_name_all
 		getline(ss, uscity.county_Names_All, ',');
 		// For county_fips_all
@@ -79,7 +76,7 @@ void parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int, uscity>& map, 
 }
 
 // This function will randomly choose 1000+ zips from the zipList and add them into randomZipList
-void randomZips(list<int>& randomZipList, list<int>& zipList){
+void OtherFunctions::randomZips(list<int>& randomZipList, list<int>& zipList){
 	//To make the random number be randomly generated each time
     srand(static_cast<unsigned int>(time(0)));
 	vector<int> zipVector(zipList.begin(), zipList.end());
@@ -108,17 +105,18 @@ void randomZips(list<int>& randomZipList, list<int>& zipList){
 	}
 }
 
-void compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){
+void OtherFunctions::compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){
 	
-	// It will get the current time so later we can get the total time
-	auto startTime_avl = high_resolution_clock::now();
 	// Make a copy of the randomZipList
 	list<int> zipList_avl = randomZipList;
+	// It will get the current time so later we can get the total time
+	auto startTime_avl = high_resolution_clock::now();
 	// Lookup for avl_map. we will loop until we went through the full randomZipList
 	while(!zipList_avl.empty()){
 		int currentZip = zipList_avl.front();
 		zipList_avl.pop_front();
-		//avl_map.find(currentZip);
+		//auto temp = avl_map.find(currentZip);
+		//avl_map.insert(currentZip, temp->value);
 	}
 	// Get the time it ended to do the 1000+ zip lookup
 	auto endTime_avl = high_resolution_clock::now();
