@@ -2,6 +2,7 @@
 #include "avl_map.hpp"
 #include "uscity.hpp"
 
+#include <iostream>
 #include <chrono>
 using namespace std;
 using namespace std::chrono;
@@ -115,22 +116,182 @@ void OtherFunctions::randomZips(list<int>& randomZipList, list<int>& zipList){
 
 }
 
-void OtherFunctions::compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){
+void OtherFunctions::benchmarkLookup(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){
 	
+	// Use a for-loop to perform lookup operations in avl_map for the selected ZIP codes and compute elapsed time
 	// Make a copy of the randomZipList
 	list<int> zipList_avl = randomZipList;
-	// It will get the current time so later we can get the total time
+	// Get the current time so later we can get the total time
 	auto startTime_avl = high_resolution_clock::now();
-	// Lookup for avl_map. we will loop until we went through the full randomZipList
-	while(!zipList_avl.empty()){
+	// Using forloop and find for the selected ZIP codes
+	for(int i = 0; i < zipList_avl.size(); i++){
+		// Get the zip value from the front
 		int currentZip = zipList_avl.front();
+		// After getting the zip value, pop it so we won't use it again
 		zipList_avl.pop_front();
-		//auto temp = avl_map.find(currentZip);
-		//avl_map.insert(currentZip, temp->value);
+		// Find that zip
+		auto temp = avl_map.find(currentZip);
 	}
-	// Get the time it ended to do the 1000+ zip lookup
+	// Get the end time for the 1000+ zip lookup
 	auto endTime_avl = high_resolution_clock::now();
 	//Get the total time it took to do the look up by doing final-initial time
 	auto totalTime_avl = duration_cast<microseconds>(endTime_avl - startTime_avl).count();
 
+
+	// Use a for-loop to perform lookup operations in std::map for the selected ZIP codes and compute elapsed time.
+	// Make a copy of the randomZipList
+	list<int> zipList_map = randomZipList;
+	// Get the current time so later we can get the total time
+	auto startTime_map = high_resolution_clock::now();
+	// Using forloop and find for the selected ZIP codes
+	for(int i = 0; i < zipList_map.size(); i++){
+		// Get the zip value from the front
+		int currentZip = zipList_map.front();
+		// After getting the zip value, pop it so we won't use it again
+		zipList_map.pop_front();
+		// Find that zip
+		auto temp = map.find(currentZip);
+	}
+	// Get the end time for the 1000+ zip lookup
+	auto endTime_map = high_resolution_clock::now();
+	//Get the total time it took to do the look up by doing final-initial time
+	auto totalTime_map = duration_cast<microseconds>(endTime_avl - startTime_avl).count();
+
+
+	//Print the elapsed time of both lookup operations for comparison.
+	std::cout << "The elapsed time to perform lookup operations in avl_map for the selected ZIP codes is: " << totalTime_avl <<" microseconds\n" << std::endl; 
+	std::cout << "The elapsed time to perform lookup operations in map for the selected ZIP codes is: " << totalTime_map <<" microseconds\n" << std::endl; 
+	if(totalTime_avl>totalTime_map){
+		cout<< "The elapsed time for map is faster than avl_map\n"<<endl;
+	}else if(totalTime_avl<totalTime_map){
+		cout<< "The elapsed time for avl_map is faster than map\n"<<endl;
+	}else{
+		cout<< "They have the same elapsed time\n"<<endl;
+	}
+}
+
+
+void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
+	uscity uscity;
+	int zipUser;
+    string zipString;
+	char leftover;
+
+	cout << "Inserting an information into the avl_map\n" << endl;
+    cout << "Type the Zip code for your insertion\n"<< endl;
+    cin >> zipString;
+
+    //Check if the user intered an int value or not
+	std::stringstream ss(zipString);
+	// If they didn't insert an integer, loop until a valid input
+    while(!(ss >> zipUser && !(ss >> leftover))){
+		// Ask them to input again
+		cout << "Invalid input. Please input a integer value\n"<< endl;
+		cin >> zipString;
+	}
+
+	// If they did insert an integer, ask for the other informations
+	// For lat
+	cout << "What do you want you lat to be?\n"<< endl;
+	cin >> uscity.lat;
+	// For lng
+	cout << "What do you want you lng to be?\n"<< endl;
+	cin >> uscity.lng;
+	// For city
+	cout << "What do you want you city to be?\n"<< endl;
+	cin >> uscity.city;
+	// For state_id
+	cout << "What do you want you state_id to be?\n"<< endl;
+	cin >> uscity.state_Id;
+	// For state_name
+	cout << "What do you want you state_name to be?\n"<< endl;
+	cin >> uscity.state_Name;
+	// For zcta
+	cout << "What do you want you zcta to be?\n"<< endl;
+	cin >> uscity.zcta;
+	// For parent_zcta
+	cout << "What do you want you parent_zcta to be?\n"<< endl;
+	cin >> uscity.parent_Zcta;
+	// For population
+	cout << "What do you want you population to be?\n"<< endl;
+	cin >> uscity.population;
+	// For density
+	cout << "What do you want you density to be?\n"<< endl;
+	cin >> uscity.density;
+	// For county_fips
+	cout << "What do you want you county_fips to be?\n"<< endl;
+	cin >> uscity.county_Fips;
+	// For county_name
+	cout << "What do you want you county_name to be?\n"<< endl;
+	cin >> uscity.county_Name;
+	// For county_weights
+	cout << "What do you want you county_weights to be?\n"<< endl;
+	cin >> uscity.county_Weights;
+	// For county_name_all
+	cout << "What do you want you county_name_all to be?\n"<< endl;
+	cin >> uscity.county_Names_All;
+	// For county_fips_all
+	cout << "What do you want you county_fips_all to be?\n"<< endl;
+	cin >> uscity.county_Fips_All;
+	// For imprecise
+	cout << "What do you want you imprecise to be?\n"<< endl;
+	cin >> uscity.imprecise;
+	// For military
+	cout << "What do you want you military to be?\n"<< endl;
+	cin >> uscity.military;
+	// For timezone
+	cout << "What do you want you timezone to be?\n"<< endl;
+	cin >> uscity.timezone;
+
+	// After getting all the information, do the insert function
+	avl_map.insert(zipUser,uscity);
+	cout << "Successfully inserted!"<< endl;
+}
+
+void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
+	int zipUser;
+	string zipString;
+	string leftover; 
+
+	//Asking the user for a zip code
+	cout << "Erasing a node with the corresponding zip code\n" << endl;
+    cout << "Type the Zip code for your insertion\n"<< endl;
+    cin >> zipString;
+
+    //Check if the user intered an int value or not
+	std::stringstream ss(zipString);
+	// If they didn't insert an integer, loop until a valid input
+    while(!(ss >> zipUser && !(ss >> leftover))){
+		// Ask them to input again
+		cout << "Invalid input. Please input a integer value\n"<< endl;
+		cin >> zipString;
+	}
+
+	// If the input is a valid value, start the erase!
+	avl_map.erase(zipUser);
+	cout << "Successfully erased!"<<endl;
+}
+    
+void OtherFunctions::userFind(avl_map<int, uscity>& avl_map){
+	int zipUser;
+	string zipString;
+	string leftover; 
+
+	//Asking the user for the zip code
+	cout << "Finding a node with the corresponding zip code\n" << endl;
+    cout << "Type the Zip code for your insertion\n"<< endl;
+    cin >> zipString;
+
+    //Check if the user intered an int value or not
+	std::stringstream ss(zipString);
+	// If they didn't insert an integer, loop until a valid input
+    while(!(ss >> zipUser && !(ss >> leftover))){
+		// Ask them to input again
+		cout << "Invalid input. Please input a integer value\n"<< endl;
+		cin >> zipString;
+	}
+
+	// If the input is a valid value, start the erase!
+	auto temp = avl_map.find(zipUser);
+	cout << "Successfully erased!"<< endl;
 }

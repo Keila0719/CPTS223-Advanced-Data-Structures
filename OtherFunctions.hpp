@@ -17,5 +17,8 @@ class  OtherFunctions{
     public:
     void parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int, uscity>& map, list<int>& zipList); 
     void randomZips(list<int>& randomZipList, list<int>& zipList);
-    void compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList);
+    void benchmarkLookup(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList);
+    void userInsert(avl_map<int, uscity>& avl_map);
+    void userErase(avl_map<int, uscity>& avl_map);
+    void userFind(avl_map<int, uscity>& avl_map);
 };

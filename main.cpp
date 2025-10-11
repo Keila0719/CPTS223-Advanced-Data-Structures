@@ -42,38 +42,43 @@ int main()
     list<int> randomZipList;
     otherFunctions.randomZips(randomZipList, zipList);
 
-    //4. Measure lookup performance for both maps
-    //5. Compare the performance and summarize findings
     // this is where we will save user input for the menu
     int answer;
     do {
         //Before anything starts we will load the leaderboard
         cout << "\n_________________________________MENU_________________________________\n" << endl;
-        cout << "1. Compare Insertion\n2. Compare Erase\n3. Compare Find\n4. Exit\n" << endl;
+        cout << "1. Benchmark Lookup Performance\n2. Insert\n3. Erase\n4. Find\n5. Exit\n" << endl;
         
         std::cin >> answer;
         cout << "\n______________________________________________________________________\n" << endl;
         switch (answer) {
         case 1:
-            cout << "1. Compare Insert" << endl;
-            
+            //4. Measure lookup performance for both maps
+            cout << "1. Benchmark Lookup Performance\n" << endl;
+            otherFunctions.benchmarkLookup(avlMap, stlMap, randomZipList);
             break;
         case 2:
-            cout << "2. " << endl;
-
+            cout << "2. Insert" << endl;
+            otherFunctions.userInsert(avlMap);
             break;
         case 3:
-            cout << "3. " << endl;
-            
+            cout << "3. Erase" << endl;
+            otherFunctions.userErase(avlMap);
             break; 
         
         case 4:
+            cout << "4. Find" << endl;
+            otherFunctions.userFind(avlMap);
+            break;
+
+        case 5:
+            cout<<"5. Exit" << endl;
             break;
         default:
             std::cout << "Invalid choice. Please re-enter:\n";
             std::cin >> answer;
         }
-    } while (answer != 4);
+    } while (answer != 5);
 
     return 0;
 }

@@ -3,23 +3,32 @@
 #include "avl_node.hpp"
 #include <list>
 #include <algorithm>
-
+using std::pair;
 
 template<typename Key, typename Value>
 class avl_map{
 public:
-
     class iterator{
-        iterator(avl_node<Key, Value>* node);
-        iterator(const iterator& copyIterator);
-        ~iterator();
+        public:
+        // Constructor
+        iterator(avl_node<Key, Value>* node):currentNode(node){}
+        iterator(const iterator& copyIterator):currentNode(copyIterator.currentNode){}
+        // Destructor
+        ~iterator(){}
         
         avl_node<Key, Value>* getCurrentNode(void) const;
         void setCurrentNode(avl_node<Key, Value>* newCurrentNode);
-        //pair<Key, Value>& operator*(void);
-        //pair<Key, Value>* operator->();
-        iterator operator==(const Key& key);
-        iterator operator != (const Key& key);
+        pair<Key, Value>& operator*(void)const{
+            return std::make_pair(currentNode->getKey(), currentNode->getValue());
+        }
+        pair<Key, Value>* operator->()const{
+            return new std::pair<Key, Value>(currentNode->getKey(), currentNode->getValue());
+        }
+        bool operator==(const iterator& other) const;
+        bool operator!=(const iterator& other) const;
+
+        iterator& operator++(); 
+        iterator operator++(int); 
 
         private:
         avl_node<Key, Value>* currentNode;
@@ -30,11 +39,14 @@ public:
     // Destructor
     ~avl_map(); 
 
-    void insert(const Key& key, const Value& value); // Inserts key-value pair 
-    void erase(const Key& key); // Removes key-value pair 
+    // Inserts key-value pair 
+    void insert(const Key& key, const Value& value); 
+    // Removes key-value pair 
+    void erase(const Key& key); 
     
     class iterator;
-    iterator find(const Key& key); // Returns an iterator 
+    // Returns an iterator 
+    iterator find(const Key& key); 
     iterator begin();
     iterator end();
 
@@ -168,25 +180,25 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
         return nullptr;
     }
     // Find the node with the same key
-    if(key < node->key){
-        node->mpLeft = eraseMap(node->mpLeft, key);
-    }else if(key > node->key){
-        node->mpRight = eraseMap(node->mpRight, key);
+    if(key < node->getKey()){
+        node->setLeft(eraseMap(node->getLeft(), key));
+    }else if(key > node->getKey()){
+        node->setRight(eraseMap(node->getRight(), key));
     }else{  // When key = node->key, when we find the same key node
         // We will check if this node has 0, 1, or 2 childnode
-        if(!node->mpRight && node->mpLeft){
+        if(!node->getRight() && node->getLeft()){
             // This means only left childnode exists
             // create a temp node so we can still return the childnode after deleting
-            avl_node<Key, Value>* tempNode = node->mpLeft;
+            avl_node<Key, Value>* tempNode = node->getLeft();
             delete(node);
             return tempNode;
-        }else if (!node->mpLeft && node->mpRight){
+        }else if (!node->getLeft() && node->getRight()){
             // This means only right childnode exists
             // create a temp node so we can still return the childnode after deleting
-            avl_node<Key, Value>* tempNode = node->mpRight;  
+            avl_node<Key, Value>* tempNode = node->getRight();  
             delete(node);
             return tempNode;
-        }else if (!node->mpRight && !node->mpLeft){
+        }else if (!node->getRight() && !node->getLeft()){
             // This means it has no child node
             // so simply delete the current node
             delete(node); 
@@ -194,43 +206,45 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
         }else{ 
             // This means it has two child node
             // When we have two child node, we will replace it's erased node using the next smallest node
-            avl_node<Key, Value>* tempNode = node->mpLeft;
+            avl_node<Key, Value>* tempNode = node->getLeft();
             // The next smallest node is placed at the very right of the left child so loop unitl it reaches the very right
-            while (tempNode->mpRight){
-                tempNode = tempNode->mpRight;
+            while (tempNode->getRight()){
+                tempNode = tempNode->getRight();
             }
             // Replace the information with the next smallest node
-            node->key = tempNode->key;
-            node->value = tempNode->value;
+            node->setKey(tempNode->getKey());
+            node->setValue(tempNode->getValue());
             // After transfering the information, we will delete the next smallest node
-            node->mpLeft = eraseMap(node->mpLeft, tempNode->key);
+            node->setLeft(eraseMap(node->getLeft(), tempNode->getKey()));
         } 
     }
-
+    // update the current height
     updateHeight(node);
-    updateBalance(node);
-    // get the balance
-    int balance = getBalance(node);
+    //Making a variable to hold height. This is important because if it returns a nullptr, it will be instead be an 0
+    int leftHeight = node->getLeft() ? node->getLeft()->getHeight() : 0;
+    int rightHeight = node->getRight() ? node->getRight()->getHeight() : 0;
+    // Calculate the current balance
+    node->setBalance(leftHeight - rightHeight);
 
-    //we will balance the tree if needed
-    // Check if the right or left is taller
-    if(balance > 1){ // This means the left tree is taller
+    // Rebalance the tree if needed
+    // 1 = left subtree is taller, -1 = right subtree is taller
+    if(node->getBalance() > 1){ // This means the left tree is taller
         // We will check if it's a left-right or left-left situation
-        if(getbalance(node->left) >= 0){ // This will be left-left situation
+        if(0 <= node->getLeft()->getKey()){ // This will be left-left situation
             return rightRotate(node);
 
-        }else if(getbalance(node->left) < 0){ // This will be left-right situation
-            node->mpLeft = leftRotate(node->mpLeft);
+        }else if(0 > node->getLeft()->getKey()){ // This will be left-right situation
+            node->setLeft(leftRotate(node->getLeft()));
             return rightRotate(node);
 
         }
-    }else if(balance < -1){ // This means the right tree is taller
+    }else if(node->getBalance() < -1){ // This means the right tree is taller
         // We will check if it's a right-right or right-left situation
-        if(getbalance(node->left) <= 0){ // This will be right-left situation
-            node->mpRight = rightRotate(node->mpRight);
+        if(0 >= node->getRight()->getKey()){ // This will be right-left situation
+            node->setRight(rightRotate(node->getRight()));
             return leftRotate(node);
 
-        }else if(getbalance(node->left) > 0){ // This will be right-right situation
+        }else if(0 < node->getRight()->getKey()){ // This will be right-right situation
             return leftRotate(node);
         }
     }
@@ -246,11 +260,13 @@ avl_node<Key,Value>* avl_map<Key,Value>::findMap(avl_node<Key, Value>* node, con
     }
 
     // If node isn't found keep looking for the specific node recursively
-    if(key < node->key){
-        findMap(node->mpLeft, key);
+    if(key < node->getKey()){
+        // Recursivly finding by going to the left node
+        return findMap(node->getLeft(), key);
 
-    }else if(key > node-> key){
-        findMap(node->mpRight, key);
+    }else if(key > node->getKey()){
+        // Recursivly finding by going to the right node
+        return findMap(node->getRight(), key);
 
     }else{ // If found, return the node
         return node;
