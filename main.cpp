@@ -40,11 +40,40 @@ int main()
     //3. Randomly select 1000+ ZIP codes from the list
     // Get 1000+ random zip
     list<int> randomZipList;
-    //otherFunctions.randomZips(randomZipList, zipList);
+    otherFunctions.randomZips(randomZipList, zipList);
 
     //4. Measure lookup performance for both maps
-    
     //5. Compare the performance and summarize findings
-    
+    // this is where we will save user input for the menu
+    int answer;
+    do {
+        //Before anything starts we will load the leaderboard
+        cout << "\n_________________________________MENU_________________________________\n" << endl;
+        cout << "1. Compare Insertion\n2. Compare Erase\n3. Compare Find\n4. Exit\n" << endl;
+        
+        std::cin >> answer;
+        cout << "\n______________________________________________________________________\n" << endl;
+        switch (answer) {
+        case 1:
+            cout << "1. Compare Insert" << endl;
+            
+            break;
+        case 2:
+            cout << "2. " << endl;
+
+            break;
+        case 3:
+            cout << "3. " << endl;
+            
+            break; 
+        
+        case 4:
+            break;
+        default:
+            std::cout << "Invalid choice. Please re-enter:\n";
+            std::cin >> answer;
+        }
+    } while (answer != 4);
+
     return 0;
 }

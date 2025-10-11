@@ -55,7 +55,10 @@ void OtherFunctions::parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int
 		getline(ss, uscity.county_Name, ',');
 		// For county_weights
 		getline(ss, uscity.county_Weights, '}');
+		uscity.county_Weights = uscity.county_Weights + "}\",\"";
 		// For county_name_all
+		string drop;
+		getline(ss, drop, ',');
 		getline(ss, uscity.county_Names_All, ',');
 		// For county_fips_all
 		getline(ss, uscity.county_Fips_All, ',');
@@ -79,30 +82,37 @@ void OtherFunctions::parse(ifstream& file, avl_map<int, uscity>& avlMap, map<int
 void OtherFunctions::randomZips(list<int>& randomZipList, list<int>& zipList){
 	//To make the random number be randomly generated each time
     srand(static_cast<unsigned int>(time(0)));
+
+	//Making it into a vector so we can have more easy access
 	vector<int> zipVector(zipList.begin(), zipList.end());
-	
+	// We will save the random indexs here
+	vector<int> randomIndex(1100);
+
 	// We will loop until we have 1100 random zips
 	// Since we need 1000+ we will get 1100 zips so it's more than 1000 zips
-	for(int i = 0; i < 1100; i++){
+	int index = 0;
+	while (index < 1100){
 		// get a random number
-		int randomNum = rand() % zipVector.size();
-		vector<int> randomIndex(1100);
-		int index = 0;
+		int randomNum = rand() % zipList.size();
+
 		//check if that index has already been used
 		// If yes, find a new index. If not add it to randomziplist
-		while(index < 1100){
+		int temp = 0;
+		while(temp <= index){
 			//If duplicate, get another random number 
-			if(randomNum == randomIndex[index]){
+			if(randomNum == randomIndex[temp]){
 				randomNum = rand() % zipVector.size();
 			}else{
 				//If no duplicate, add it to the random index vector
 				randomIndex[index] = randomNum;
 				// from that random index number, save that zip number into a list
-				randomZipList.push_back(zipVector[randomNum]);
-				index++; 
+				temp++; 
 			}
-		}		
+		}	
+		randomZipList.push_back(zipVector[randomNum]);	
+		index++;
 	}
+
 }
 
 void OtherFunctions::compareFind(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){

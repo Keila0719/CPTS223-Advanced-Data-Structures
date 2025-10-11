@@ -28,14 +28,16 @@ class avl_node{
 
         void setLeft(avl_node<Key, Value>* newNode);
         void setRight(avl_node<Key, Value>* newNode);
-        void setKey(Key& newKey);
-        void setValue(Value& newValue);
+        void setKey(const Key& newKey);
+        void setValue(const Value& newValue);
         void setHeight(int newHeight);
+        void setBalance(int newBalance);
         avl_node<Key,Value>* getLeft();
         avl_node<Key,Value>* getRight();
         Key getKey();
         Value getValue();
         int getHeight();
+        int getBalance();
 
     private:
         Key key;
@@ -59,13 +61,13 @@ inline void avl_node<Key, Value>::setRight(avl_node<Key, Value> *newNode)
 }
 
 template <typename Key, typename Value>
-inline void avl_node<Key, Value>::setKey(Key &newKey)
+inline void avl_node<Key, Value>::setKey(const Key &newKey)
 {
     this->key = newKey;
 }
 
 template <typename Key, typename Value>
-inline void avl_node<Key, Value>::setValue(Value &newValue)
+inline void avl_node<Key, Value>::setValue(const Value &newValue)
 {
     this->value = newValue;
 }
@@ -74,6 +76,12 @@ template <typename Key, typename Value>
 inline void avl_node<Key, Value>::setHeight(int newHeight)
 {
     this->height = newHeight;
+}
+
+template <typename Key, typename Value>
+inline void avl_node<Key, Value>::setBalance(int newBalance)
+{
+    this->balance = newBalance;
 }
 
 template <typename Key, typename Value>
@@ -104,4 +112,10 @@ template <typename Key, typename Value>
 inline int avl_node<Key, Value>::getHeight()
 {
     return height;
+}
+
+template <typename Key, typename Value>
+inline int avl_node<Key, Value>::getBalance()
+{
+    return balance;
 }

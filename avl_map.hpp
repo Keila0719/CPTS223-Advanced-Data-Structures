@@ -1,7 +1,6 @@
 #pragma once
 
 #include "avl_node.hpp"
-#include "iterator.hpp"
 #include <list>
 #include <algorithm>
 
@@ -9,6 +8,23 @@
 template<typename Key, typename Value>
 class avl_map{
 public:
+
+    class iterator{
+        iterator(avl_node<Key, Value>* node);
+        iterator(const iterator& copyIterator);
+        ~iterator();
+        
+        avl_node<Key, Value>* getCurrentNode(void) const;
+        void setCurrentNode(avl_node<Key, Value>* newCurrentNode);
+        //pair<Key, Value>& operator*(void);
+        //pair<Key, Value>* operator->();
+        iterator operator==(const Key& key);
+        iterator operator != (const Key& key);
+
+        private:
+        avl_node<Key, Value>* currentNode;
+    };
+
     // Constructor
     avl_map(); 
     // Destructor
@@ -34,7 +50,7 @@ private:
     
     int getHeight(avl_node<Key,Value>* node);
     int getBalance(avl_node<Key,Value>* node);
-
+    
     void updateHeight(avl_node<Key,Value>* node);
     void destroy(avl_node<Key,Value>* node);
 };
@@ -110,29 +126,34 @@ avl_node<Key, Value>* avl_map<Key, Value>::insertMap(avl_node<Key,Value>* node, 
     }
 
     // Increase height
-    node->setHeight(1 + std::max(node->getLeft()->getHeight(), node->getRight()->getHeight()));
-    
-    // Get the valance value. 1 = left subtree is taller, -1 = right subtree is taller
-    int balance = getBalance(node);
+    //Making a variable to hold height. This is important because if it returns a nullptr, it will be instead be an 0
+    int leftHeight = node->getLeft() ? node->getLeft()->getHeight() : 0;
+    int rightHeight = node->getRight() ? node->getRight()->getHeight() : 0;
+
+    // calculate the current height
+    node->setHeight(1 + std::max(leftHeight, rightHeight));
+    // Calculate the current balance
+    node->setBalance(leftHeight - rightHeight);
 
     // Rebalance the tree if needed
-    if(balance == 1){ // This means the left tree is taller
+    // 1 = left subtree is taller, -1 = right subtree is taller
+    if(node->getBalance() > 1){ // This means the left tree is taller
         // We will check if it's a left-right or left-left situation
-        if(key < node->getKey()){ // This will be left-left situation
+        if(key < node->getLeft()->getKey()){ // This will be left-left situation
             return rightRotate(node);
 
-        }else if(key > node->getKey()){ // This will be left-right situation
+        }else if(key > node->getLeft()->getKey()){ // This will be left-right situation
             node->setLeft(leftRotate(node->getLeft()));
             return rightRotate(node);
 
         }
-    }else if(balance == -1){ // This means the right tree is taller
+    }else if(node->getBalance() < -1){ // This means the right tree is taller
         // We will check if it's a right-right or right-left situation
-        if(key < node->getKey()){ // This will be right-left situation
+        if(key < node->getRight()->getKey()){ // This will be right-left situation
             node->setRight(rightRotate(node->getRight()));
             return leftRotate(node);
 
-        }else if(key > node->getKey()){ // This will be right-right situation
+        }else if(key > node->getRight()->getKey()){ // This will be right-right situation
             return leftRotate(node);
         }
     }
@@ -187,6 +208,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
     }
 
     updateHeight(node);
+    updateBalance(node);
     // get the balance
     int balance = getBalance(node);
 
@@ -240,44 +262,43 @@ template<typename Key, typename Value>
 avl_node<Key, Value>* avl_map<Key,Value>::leftRotate(avl_node<Key, Value>* node){
     // Create a new node where it holds the left node
     // And re-organize the nodes so it can do the left rotation
-    avl_node<Key,Value>* currentNode = node->mpleft;
-    node->mpLeft = currentNode->mpRight;
-    currentNode->right = node;
+    avl_node<Key,Value>* currentNode = node->getRight();
+    node->setRight(currentNode->getLeft());
+    currentNode->setLeft(node);
 
     // Update the height for both node
     updateHeight(node);
     updateHeight(currentNode);
-
     // return the organized node
-    return node;
+    return currentNode;
 }
 
 template<typename Key, typename Value>
 avl_node<Key, Value>* avl_map<Key,Value>::rightRotate(avl_node<Key, Value>* node){
     // Create a new node where it holds the right node
     // And re-organize the nodes so it can do the left rotation
-    avl_node<Key, Value>* currentNode = node->mpRight;
-    node->mpRight = currentNode->mpLeft;
-    currentNode->left = node;
+    avl_node<Key, Value>* currentNode = node->getLeft();
+    node->setLeft(currentNode->getRight());
+    currentNode->setRight(node);
 
     // Update the height for both node
     updateHeight(node);
     updateHeight(currentNode);
 
     // return the organized node
-    return node;
+    return currentNode;
 }
 
 // return the height of current node so we can get the information
 template<typename Key, typename Value>
 int avl_map<Key,Value>::getHeight(avl_node<Key, Value>* node){
-    return node->height;
+    return node->getHeight();
 }
 
 // return the balance of current node so we can get the information
 template<typename Key, typename Value>
 int avl_map<Key,Value>::getBalance(avl_node<Key, Value>* node){
-    return node->balance;
+    return node->getBalance();
 }
 
 // Updating the current node height.
@@ -288,12 +309,10 @@ void avl_map<Key,Value>::updateHeight(avl_node<Key, Value>* node){
         return;
     }
     // The height is found by max of right and left + 1 so making two int variable to find each height
-    int rightHeight = getHeight(node->mpRight);
-    int leftHeight = getHeight(node->mpLeft);
-    int currentHeight = std::max(rightHeight, leftHeight) + 1;
+    int leftHeight = node->getLeft() ? node->getLeft()->getHeight() : 0;
+    int rightHeight = node->getRight() ? node->getRight()->getHeight() : 0;
 
-    // Update the height
-    node->height = currentHeight;
+    node->setHeight(std::max(leftHeight, rightHeight) + 1);
 }
 
 // This will delete all nodes that is lower than the current node in the tree
