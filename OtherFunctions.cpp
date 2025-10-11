@@ -192,7 +192,20 @@ void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
 	// Asking the user for the zip code
 	cout << "Inserting an information into the avl_map\n" << endl;
     cout << "Type the Zip code for your insertion\n"<< endl;
-    cin >> zipString;
+    
+	while(true){
+		// Save user input
+		cin >> zipString;
+		stringstream ss(zipString);
+
+		if(ss >> zipUser && !(ss >> leftover)){
+			//If the user input a valid answer
+			break;
+		}else{
+			// If they enter am invalid answer, ask them to re-enter
+			cout << "Invalid input. Please re-inter your input as int value\n" << endl;
+		}
+	}
 
     //Check if the user intered an int value or not
 	std::stringstream ss(zipString);
@@ -200,6 +213,8 @@ void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
     while(!(ss >> zipUser && !(ss >> leftover))){
 		// Ask them to input again
 		cout << "Invalid input. Please input a integer value\n"<< endl;
+		zipString = "";
+		leftover = '\0';
 		cin >> zipString;
 	}
 
@@ -270,15 +285,19 @@ void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
 	// Asking the user for a zip code
 	cout << "Erasing a node with the corresponding zip code\n" << endl;
     cout << "Type the Zip code for your insertion\n"<< endl;
-    cin >> zipString;
 
-    //Check if the user intered an int value or not
-	std::stringstream ss(zipString);
-	// If they didn't insert an integer, loop until a valid input
-    while(!(ss >> zipUser && !(ss >> leftover))){
-		// Ask them to input again
-		cout << "Invalid input. Please input a integer value\n"<< endl;
+	while(true){
+		// Save user input
 		cin >> zipString;
+		stringstream ss(zipString);
+
+		if(ss >> zipUser && !(ss >> leftover)){
+			//If the user input a valid answer
+			break;
+		}else{
+			// If they enter am invalid answer, ask them to re-enter
+			cout << "Invalid input. Please re-inter your input as int value\n" << endl;
+		}
 	}
 
 	// If the input is a valid value, start the erase!
@@ -294,18 +313,21 @@ void OtherFunctions::userFind(avl_map<int, uscity>& avl_map){
 	//Asking the user for the zip code
 	cout << "Finding a node with the corresponding zip code\n" << endl;
     cout << "Type the Zip code for your insertion\n"<< endl;
-    cin >> zipString;
 
-    //Check if the user intered an int value or not
-	std::stringstream ss(zipString);
-	// If they didn't insert an integer, loop until a valid input
-    while(!(ss >> zipUser && !(ss >> leftover))){
-		// Ask them to input again
-		cout << "Invalid input. Please input a integer value\n"<< endl;
+    while(true){
+		// Save user input
 		cin >> zipString;
+		stringstream ss(zipString);
+
+		if(ss >> zipUser && !(ss >> leftover)){
+			//If the user input a valid answer
+			break;
+		}else{
+			// If they enter am invalid answer, ask them to re-enter
+			cout << "Invalid input. Please re-inter your input as int value\n" << endl;
+		}
 	}
 
 	// If the input is a valid value, start the erase!
 	auto temp = avl_map.find(zipUser);
-	cout << "Successfully erased!"<< endl;
 }
