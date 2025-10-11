@@ -112,6 +112,7 @@ typename avl_map<Key, Value>::iterator avl_map<Key, Value>::begin(){
     return iterator(current);
 }
 
+// gets the end element
 template<typename Key, typename Value>
 typename avl_map<Key, Value>::iterator avl_map<Key, Value>::end(){
     return iterator(nullptr);
@@ -173,7 +174,7 @@ avl_node<Key, Value>* avl_map<Key, Value>::insertMap(avl_node<Key,Value>* node, 
     return node;
 }
 
-// delete the key-value pair inserted and balance the tree after 
+// THis function will recursivelydelete the key-value pair and balance the tree after 
 template<typename Key, typename Value>
 avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, const Key& key){
     // If the node is empty, it will return nullptr
@@ -255,6 +256,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
     return node;
 }
 
+//THis function will recursively find the node with the same key value
 template<typename Key, typename Value>
 avl_node<Key,Value>* avl_map<Key,Value>::findMap(avl_node<Key, Value>* node, const Key& key){
     // If the node is empty, meaning couldn't find the node
@@ -293,6 +295,7 @@ avl_node<Key, Value>* avl_map<Key,Value>::leftRotate(avl_node<Key, Value>* node)
     return currentNode;
 }
 
+// this is used to do the right rotation
 template<typename Key, typename Value>
 avl_node<Key, Value>* avl_map<Key,Value>::rightRotate(avl_node<Key, Value>* node){
     // Create a new node where it holds the right node
@@ -328,10 +331,13 @@ void avl_map<Key,Value>::updateHeight(avl_node<Key, Value>* node){
     if(!node){
         return;
     }
-    // The height is found by max of right and left + 1 so making two int variable to find each height
+    
+    // Get the height of the left. If the node is nullptr, it will give 0
     int leftHeight = node->getLeft() ? node->getLeft()->getHeight() : 0;
+    // Get the height of the right. If the node is nullptr, it will give 0
     int rightHeight = node->getRight() ? node->getRight()->getHeight() : 0;
-
+    
+    // The height is found by max of right and left + 1 so making two int variable to find each height
     node->setHeight(std::max(leftHeight, rightHeight) + 1);
 }
 

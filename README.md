@@ -12,6 +12,14 @@ How to run the code:
     5. Run : make
     6. Run the Program : ./main
 
+
+Discription:    
+        Implement an AVL node class to store key-value pairs. Make three function; insertion, deletion, and lookup and make 
+        sure the tree is balanced while running the functions. Later get random 1000+ zip value and compare the avl_map and 
+        std::map's elapsed time when doing lookup and print out the elapsed time.
+
+
+
 In a README file, analyze and confirm that: 
     • Your implementation supports logarithmic insertion and lookup 
             My AVL-tree supports logarithmic, O(log n), insertion and lookup because the tree is automatically rotated and rebalanced as we insert and erase nodes. Each node stores its height and balance values, and this is used to know if the rotation is needed. When the balance factor is greater than or equal to 1 or less than or equal to -1, it will do the appropriate rotation. When doing the lookup function, the tree can navigate itself by looking at the left and right values and go to the corresponding path depending on if the finding value is less than or greater than the current node. By always rotating and rebalancing the tree, AVL-tree allows us to have a logarithmic insertion and lookup.

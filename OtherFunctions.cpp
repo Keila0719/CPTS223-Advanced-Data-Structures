@@ -110,14 +110,16 @@ void OtherFunctions::randomZips(list<int>& randomZipList, list<int>& zipList){
 				temp++; 
 			}
 		}	
+		// add the zip to the list
 		randomZipList.push_back(zipVector[randomNum]);	
+		// increawse index
 		index++;
 	}
 
 }
 
+// COmpare the lookup function between avl_map and std::map and find the elapse time for each and print out the outcome
 void OtherFunctions::benchmarkLookup(avl_map<int, uscity>& avl_map, std::map<int, uscity>& map, const std::list<int>& randomZipList){
-	
 	// Use a for-loop to perform lookup operations in avl_map for the selected ZIP codes and compute elapsed time
 	// Make a copy of the randomZipList
 	list<int> zipList_avl = randomZipList;
@@ -164,24 +166,30 @@ void OtherFunctions::benchmarkLookup(avl_map<int, uscity>& avl_map, std::map<int
 
 	//Print which one was faster by x%
 	double percent;
-	if(totalTime_avl>totalTime_map){
+	if(totalTime_avl>totalTime_map){	// If the avl_map time is greater
+		// Calculate the difference
 		percent = ((double(totalTime_avl) - totalTime_map) / totalTime_avl) * 100;
 		cout<< "map is faster than avl_map by:\n"<< percent << "%\n"<<endl;
-	}else if(totalTime_avl<totalTime_map){
+
+	}else if(totalTime_avl<totalTime_map){	// If the std::map time is greater
+		// Calculate the difference
 		percent = ((double(totalTime_map) - totalTime_avl) / totalTime_map) * 100;
 		cout<< "avl_map is faster than map by:\n"<< percent << "%\n"<<endl;
-	}else{
+
+	}else{	// If the time is same
 		cout<< "They have the same elapsed time\n"<<endl;
 	}
 }
 
-
+// Allow the user to insert a new node
 void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
 	uscity uscity;
+	// variables
 	int zipUser;
     string zipString;
 	char leftover;
 
+	// Asking the user for the zip code
 	cout << "Inserting an information into the avl_map\n" << endl;
     cout << "Type the Zip code for your insertion\n"<< endl;
     cin >> zipString;
@@ -252,12 +260,14 @@ void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
 	avl_map.insert(zipUser,uscity);
 }
 
+// Allow the user to erase a node by zip code
 void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
+	// variables
 	int zipUser;
 	string zipString;
 	string leftover; 
 
-	//Asking the user for a zip code
+	// Asking the user for a zip code
 	cout << "Erasing a node with the corresponding zip code\n" << endl;
     cout << "Type the Zip code for your insertion\n"<< endl;
     cin >> zipString;
@@ -275,6 +285,7 @@ void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
 	avl_map.erase(zipUser);
 }
     
+// Allow the user to find the node by zip code
 void OtherFunctions::userFind(avl_map<int, uscity>& avl_map){
 	int zipUser;
 	string zipString;

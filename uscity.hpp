@@ -5,6 +5,7 @@ using std::string;
 
 class uscity{
 public:
+    // datas that is in the uscity
     string lat;
     string lng;
     string city;
