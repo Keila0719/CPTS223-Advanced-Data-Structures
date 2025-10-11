@@ -8,6 +8,7 @@ using std::pair;
 template<typename Key, typename Value>
 class avl_map{
 public:
+    // Inner class iterator
     class iterator{
         public:
         // Constructor
@@ -179,6 +180,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
     if(!node){
         return nullptr;
     }
+
     // Find the node with the same key
     if(key < node->getKey()){
         node->setLeft(eraseMap(node->getLeft(), key));
@@ -218,6 +220,7 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
             node->setLeft(eraseMap(node->getLeft(), tempNode->getKey()));
         } 
     }
+
     // update the current height
     updateHeight(node);
     //Making a variable to hold height. This is important because if it returns a nullptr, it will be instead be an 0
@@ -230,21 +233,22 @@ avl_node<Key,Value>* avl_map<Key,Value>::eraseMap(avl_node<Key,Value>* node, con
     // 1 = left subtree is taller, -1 = right subtree is taller
     if(node->getBalance() > 1){ // This means the left tree is taller
         // We will check if it's a left-right or left-left situation
-        if(0 <= node->getLeft()->getKey()){ // This will be left-left situation
+        if(0 <= node->getLeft()->getBalance()){ // This will be left-left situation
             return rightRotate(node);
 
-        }else if(0 > node->getLeft()->getKey()){ // This will be left-right situation
+        }else { // This will be left-right situation
             node->setLeft(leftRotate(node->getLeft()));
             return rightRotate(node);
 
         }
     }else if(node->getBalance() < -1){ // This means the right tree is taller
         // We will check if it's a right-right or right-left situation
-        if(0 >= node->getRight()->getKey()){ // This will be right-left situation
-            node->setRight(rightRotate(node->getRight()));
+        if(0 >= node->getRight()->getBalance()){ // This will be right-right situation
             return leftRotate(node);
 
-        }else if(0 < node->getRight()->getKey()){ // This will be right-right situation
+        }else { // This will be right-left situation
+            
+            node->setRight(rightRotate(node->getRight()));
             return leftRotate(node);
         }
     }

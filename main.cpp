@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include "avl_map.hpp"
 #include "avl_node.hpp"
 #include "uscity.hpp"
@@ -21,6 +22,7 @@ int main()
     map<int, uscity> stlMap;
     // This is where I'm going to store randomly selected 1000+ zips
     list<int> zipList;
+    list<int> randomZipList;
     
     // open file
     ifstream file("uszips.csv");
@@ -37,11 +39,7 @@ int main()
     OtherFunctions otherFunctions;
     otherFunctions.parse(file, avlMap, stlMap, zipList);
 
-    //3. Randomly select 1000+ ZIP codes from the list
-    // Get 1000+ random zip
-    list<int> randomZipList;
-    otherFunctions.randomZips(randomZipList, zipList);
-
+    
     // this is where we will save user input for the menu
     int answer;
     do {
@@ -53,8 +51,13 @@ int main()
         cout << "\n______________________________________________________________________\n" << endl;
         switch (answer) {
         case 1:
-            //4. Measure lookup performance for both maps
+           
             cout << "1. Benchmark Lookup Performance\n" << endl;
+            //3. Randomly select 1000+ ZIP codes from the list
+            // Get 1000+ random zip
+            otherFunctions.randomZips(randomZipList, zipList);
+            
+            //4. Measure lookup performance for both maps
             otherFunctions.benchmarkLookup(avlMap, stlMap, randomZipList);
             break;
         case 2:

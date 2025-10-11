@@ -87,12 +87,12 @@ void OtherFunctions::randomZips(list<int>& randomZipList, list<int>& zipList){
 	//Making it into a vector so we can have more easy access
 	vector<int> zipVector(zipList.begin(), zipList.end());
 	// We will save the random indexs here
-	vector<int> randomIndex(1100);
+	vector<int> randomIndex(5000);
 
 	// We will loop until we have 1100 random zips
-	// Since we need 1000+ we will get 1100 zips so it's more than 1000 zips
+	// Since we need 1000+ we will get 5000 zips so it's more than 1000 zips
 	int index = 0;
-	while (index < 1100){
+	while (index < 5000){
 		// get a random number
 		int randomNum = rand() % zipList.size();
 
@@ -155,16 +155,21 @@ void OtherFunctions::benchmarkLookup(avl_map<int, uscity>& avl_map, std::map<int
 	// Get the end time for the 1000+ zip lookup
 	auto endTime_map = high_resolution_clock::now();
 	//Get the total time it took to do the look up by doing final-initial time
-	auto totalTime_map = duration_cast<microseconds>(endTime_avl - startTime_avl).count();
+	auto totalTime_map = duration_cast<microseconds>(endTime_map - startTime_map).count();
 
 
 	//Print the elapsed time of both lookup operations for comparison.
 	std::cout << "The elapsed time to perform lookup operations in avl_map for the selected ZIP codes is: " << totalTime_avl <<" microseconds\n" << std::endl; 
 	std::cout << "The elapsed time to perform lookup operations in map for the selected ZIP codes is: " << totalTime_map <<" microseconds\n" << std::endl; 
+
+	//Print which one was faster by x%
+	double percent;
 	if(totalTime_avl>totalTime_map){
-		cout<< "The elapsed time for map is faster than avl_map\n"<<endl;
+		percent = ((double(totalTime_avl) - totalTime_map) / totalTime_avl) * 100;
+		cout<< "map is faster than avl_map by:\n"<< percent << "%\n"<<endl;
 	}else if(totalTime_avl<totalTime_map){
-		cout<< "The elapsed time for avl_map is faster than map\n"<<endl;
+		percent = ((double(totalTime_map) - totalTime_avl) / totalTime_map) * 100;
+		cout<< "avl_map is faster than map by:\n"<< percent << "%\n"<<endl;
 	}else{
 		cout<< "They have the same elapsed time\n"<<endl;
 	}
@@ -245,7 +250,6 @@ void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
 
 	// After getting all the information, do the insert function
 	avl_map.insert(zipUser,uscity);
-	cout << "Successfully inserted!"<< endl;
 }
 
 void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
@@ -269,7 +273,6 @@ void OtherFunctions::userErase(avl_map<int, uscity>& avl_map){
 
 	// If the input is a valid value, start the erase!
 	avl_map.erase(zipUser);
-	cout << "Successfully erased!"<<endl;
 }
     
 void OtherFunctions::userFind(avl_map<int, uscity>& avl_map){
