@@ -330,4 +330,9 @@ void OtherFunctions::userFind(avl_map<int, uscity>& avl_map){
 
 	// If the input is a valid value, start the erase!
 	auto temp = avl_map.find(zipUser);
+	if(temp == nullptr){
+		cout << "Couldn't find the node" << endl;
+	}else{
+		cout << "Found the node!" << endl;
+	}
 }

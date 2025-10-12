@@ -22,11 +22,18 @@ public:
         pair<Key, Value>& operator*(void)const{
             return std::make_pair(currentNode->getKey(), currentNode->getValue());
         }
+        
         pair<Key, Value>* operator->()const{
             return new std::pair<Key, Value>(currentNode->getKey(), currentNode->getValue());
         }
-        bool operator==(const iterator& other) const;
-        bool operator!=(const iterator& other) const;
+
+        bool operator==(const iterator& other) const {
+            return this->currentNode == other.currentNode;
+        }
+
+        bool operator!=(const iterator& other) const{
+            return this->currentNode != other.currentNode;
+        }
 
         iterator& operator++(); 
         iterator operator++(int); 

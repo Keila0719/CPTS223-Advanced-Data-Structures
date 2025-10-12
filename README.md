@@ -16,7 +16,7 @@ How to run the code:
 Discription:    
         Implement an AVL node class to store key-value pairs. Make three function; insertion, deletion, and lookup and make 
         sure the tree is balanced while running the functions. Later get random 1000+ zip value and compare the avl_map and 
-        std::map's elapsed time when doing lookup and print out the elapsed time.
+        std::map's elapsed time when doing lookup and print out the elapsed time. 
 
 
 
