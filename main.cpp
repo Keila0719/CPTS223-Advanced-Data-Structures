@@ -84,7 +84,6 @@ int main()
         cout << "\n______________________________________________________________________\n" << endl;
         switch (answer) {
         case 1:
-           
             cout << "1. Benchmark Lookup Performance\n" << endl;
             //3. Randomly select 1000+ ZIP codes from the list
             // Get 1000+ random zip
@@ -97,6 +96,7 @@ int main()
             cout << "2. Insert" << endl;
             otherFunctions.userInsert(avlMap);
             break;
+
         case 3:
             cout << "3. Erase" << endl;
             otherFunctions.userErase(avlMap);
@@ -110,9 +110,11 @@ int main()
         case 5:
             cout<<"5. Exit" << endl;
             break;
+
         default:
             std::cout << "Invalid choice. Please re-enter:\n";
             std::cin >> answer;
+            
         }
     } while (answer != 5);
 

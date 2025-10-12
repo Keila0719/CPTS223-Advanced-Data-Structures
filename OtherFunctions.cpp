@@ -207,17 +207,6 @@ void OtherFunctions::userInsert(avl_map<int, uscity>& avl_map){
 		}
 	}
 
-    //Check if the user intered an int value or not
-	std::stringstream ss(zipString);
-	// If they didn't insert an integer, loop until a valid input
-    while(!(ss >> zipUser && !(ss >> leftover))){
-		// Ask them to input again
-		cout << "Invalid input. Please input a integer value\n"<< endl;
-		zipString = "";
-		leftover = '\0';
-		cin >> zipString;
-	}
-
 	// If they did insert an integer, ask for the other informations
 	// For lat
 	cout << "What do you want you lat to be?\n"<< endl;
