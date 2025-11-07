@@ -40,12 +40,14 @@ void quickSort(vector<int> &arr)
 }
 
 void recursiveQuickSort(vector<int> &arr, int left, int right){
-    // Quick sort will sort the array recursively splitting by the pivot position 
+    // Quick sort will sort the array recursively splitting the array by the pivot position 
     // Check if the leftindex is less than the rightIndex
     if(left < right){
         // Get the pivot index which will be the middle value of left and right
         int pivotIndex = (left + right)/2;
-        // make a copy of the left and right index
+        // Get the element for that pivot index and save it to the variable
+        int pivotElement = arr[pivotIndex];
+        // Make a copy of the left and right index
         int leftIndex = left;
         int rightIndex = right;
 
@@ -53,14 +55,14 @@ void recursiveQuickSort(vector<int> &arr, int left, int right){
         // Loop until the left and right index cross over
         while(leftIndex <= rightIndex){
             // We will increase the left index by 1 until the left element is greater than the pivot element
-            while(arr[leftIndex] < arr[pivotIndex]){
+            while(arr[leftIndex] < pivotElement){
                 leftIndex++;
             }
             // We will decrease the right index by 1 until the right element is less than the pivot element
-            while(arr[rightIndex] > arr[pivotIndex]){
+            while(arr[rightIndex] > pivotElement){
                 rightIndex--;
             }
-            // After increasing and decreasing the left and right indexes, we check if they haven't cross over
+            // After increasing the left and decreasing the right indexes, we check if they haven't cross over
             if(leftIndex <= rightIndex){
                 // if they have not crossover, we will swap the left element and right element
                 int temp = arr[leftIndex];
@@ -72,7 +74,7 @@ void recursiveQuickSort(vector<int> &arr, int left, int right){
             }
         }
 
-        // After shifting elements, so that all elements value less than pivot is on left and greater is on right, we will sort each side not
+        // After shifting elements, meaning all elements value less than pivot is on left and greater is on right, we will sort each side
         // This will recursively sort the left of the pivot 
         recursiveQuickSort(arr, left, rightIndex);
         // This will recursively sort the right of the pivot.
@@ -89,9 +91,10 @@ void shellSort(vector<int> &arr)
     // First get the array size
     int arrSize = arr.size();
     
-
+    // I'm using Knuth's Sequence for my shellsort
+    // start with gap size 1
     int gap = 1;
-    // the gap size will be arrSize/2 and every loop it will reduce by half
+    // Increase gap size by *3+1 while it is lower than arrSize/3
     while(gap < arrSize/3){
         gap = gap*3+1;
     }
@@ -101,6 +104,7 @@ void shellSort(vector<int> &arr)
         for (int i = gap; i < arrSize; i++){
             // store the current index value and save the current array element value
             int current = i;
+            // Get a copy of that current index value
             int temp = arr[current];
             // while the current index size is greater than the gap size and while the current element (the element stored in temp) is less than the comparing element
             // we will shift the current element with the comapring element
@@ -113,6 +117,7 @@ void shellSort(vector<int> &arr)
             // when we find the correct location, we will place the original element value which is stored in temp to their correct location
             arr[current] = temp;
         }
+        // Each pass, reduce the gap size by /3
         gap /=3;
     }
 }
