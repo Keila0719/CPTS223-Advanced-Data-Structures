@@ -33,6 +33,16 @@ void quickSort(vector<int> &arr)
 void shellSort(vector<int> &arr)
 {
     // TODO: Implement shell sort
+    // We will sort from the start of the vector until the end. int current represents the current vector element
+    // We will not do anything for the first element so we will start from the second element which is current=1
+    for(int current = 1; current< arr.size(); current++){
+        // Compare the current element to the element to the left
+        // We will loop until the current element is at the correct position, meaning the left element is smaller than current value
+        int leftInt = current-1;
+        while(arr(current) <= arr(leftInt)){
+            
+        }
+    }
 }
 
 
