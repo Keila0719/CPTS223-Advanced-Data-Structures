@@ -7,7 +7,7 @@ Skeleton code for MA2
 How to run the code:
         1.  Open WSL: If you don't have WSL, follow the Microsoft guide to install WSL.
         2.  Clone GitHub Repository: run the following in WSL
-            a.  git clone https://github.com/WSU-CPTS-223/pa2-avl-map-Keila0719.git
+            a.  git clone https://github.com/WSU-CPTS-223/ma2-sorting-algorithm-comparison-Keila0719.git
             b.  Navigate into the cloned folder: cd repo-name
         3.  Install Build Tools: run the following in WSL to install the build tool.
             a.  Sudo apt update
@@ -64,5 +64,5 @@ QUESTIONS:
             Knuth Sequence:
                     - This sequence multiplies the gap by 3 and adds 1 while it is less than arraysize/3 and decrease by ga = gap/3 for each pass
 
-            - At first, I tested the original Shell Sort gap sequence and next tested the Knuth Sequence. Original Shell Sort Sequence had an average time of 2.77641 ms and Knuth Sequence had an average time of 2.67753 ms. When comparing these two sequences, the Knuth Sequence had a faster time which made me decide to use Knuth Sequence for my Shell Sort function.
+            - At first, I tested the original Shell Sort gap sequence and next tested the Knuth Sequence. Original Shell Sort Sequence had an average time of 2.77641 ms and Knuth Sequence had an average time of 2.30541 ms. When comparing these two sequences, the Knuth Sequence had a faster time which made me decide to use Knuth Sequence for my Shell Sort function.
 
