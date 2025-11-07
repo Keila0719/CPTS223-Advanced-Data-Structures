@@ -28,19 +28,82 @@ void quickSort(vector<int> &arr)
 {
     // TODO: Implement quicksort
     // You might have to create another function to properly implement quicksort. This is ok
+    
+    //First check if the array is empty or not
+    if(arr.empty()){
+        //if yes return
+        return;
+    }
+    // If not we will call the recusive quick sort function
+    recursiveQuickSort(arr, 0, arr.size()-1);
 }
+
+void recursiveQuickSort(vector<int> &arr, int left, int right){
+    // Quick sort will sort the array recursively splitting by the pivot position 
+    // Check if the leftindex is less than the rightIndex
+    if(left < right){
+        // Get the pivot index which will be the middle of left and right
+        int pivotIndex = (left + right)/2;
+        // make a copy of the left and right index
+        int leftIndex = left;
+        int rightIndex = right;
+        // We will loop so all the values less than the pivot element will be on the left side and all elements greater will be on the right side
+        // Loop until the left and right index cross over
+        while(leftIndex <= rightIndex){
+            // We will increase the left index by 1 until the left element is greater than the pivot element
+            while(arr[leftIndex] < arr[pivotIndex]){
+                leftIndex++;
+            }
+            // We will decrease the right index by 1 until the right element is less than the pivot element
+            while(arr[rightIndex] < arr[pivotIndex]){
+                rightIndex--;
+            }
+            // After increasing and decreasing the left and right indexes, we check if they haven't cross over
+            if(leftIndex <= rightIndex){
+                // if they have not crossover, we will swap the left element and right element
+                int temp = arr[leftIndex];
+                arr[leftIndex] = arr[rightIndex];
+                arr[rightIndex] = temp;
+                // After swapping, increase left index and decrease right index so we can start comparing again from the next index
+                leftIndex++;
+                rightIndex--;
+            }
+        }
+
+        // After shifting elements, so that all elements value less than pivot is on left and greater is on right, we will sort each side not
+        // This will recursively sort the left of the pivot 
+        recursiveQuickSort(arr, left, rightIndex-1);
+        // This will recursively sort the right of the pivot.
+        recursiveQuickSort(arr, leftIndex, right);
+    }
+}
+
 
 void shellSort(vector<int> &arr)
 {
     // TODO: Implement shell sort
-    // We will sort from the start of the vector until the end. int current represents the current vector element
-    // We will not do anything for the first element so we will start from the second element which is current=1
-    for(int current = 1; current< arr.size(); current++){
-        // Compare the current element to the element to the left
-        // We will loop until the current element is at the correct position, meaning the left element is smaller than current value
-        int leftInt = current-1;
-        while(arr(current) <= arr(leftInt)){
-            
+    // Referenced the class powerpoint
+
+    // First get the array size
+    int arrSize = arr.size();
+    // the gap size will be arrSize/2 and every loop it will reduce by half
+    // We will loop until the gap value is 0
+    for (int gap = arrSize/2; gap>0; gap/=2){
+        // We will compare elements using this gap size until we reach the end of the vector
+        for (int i = gap; i < arrSize; i++){
+            // store the current index value and save the current array element value
+            int current = i;
+            int temp = arr[current];
+            // while the current index size is greater than the gap size and while the current element (the element stored in temp) is less than the comparing element
+            // we will shift the current element with the comapring element
+            while((current >= gap) && (arr[current - gap] > temp)){
+                // If the current is less than the comparing element, shift the comparing element to the current position
+                arr[current] = arr[current-gap];
+                // decrease the current index size by gap so we can do the next comparison
+                current -= gap;
+            }
+            // when we find the correct location, we will place the original element value which is stored in temp to their correct location
+            arr[current] = temp;
         }
     }
 }
