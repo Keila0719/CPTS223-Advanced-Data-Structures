@@ -39,6 +39,7 @@ void quickSort(vector<int> &arr)
     recursiveQuickSort(arr, 0, arr.size()-1);
 }
 
+// I referenced the class power point for this function
 void recursiveQuickSort(vector<int> &arr, int left, int right){
     // Quick sort will sort the array recursively splitting the array by the pivot position 
     // Check if the leftindex is less than the rightIndex
@@ -82,11 +83,10 @@ void recursiveQuickSort(vector<int> &arr, int left, int right){
     }
 }
 
-
+// Referenced the class powerpoint and geeks for geek for this function
 void shellSort(vector<int> &arr)
 {
     // TODO: Implement shell sort
-    // Referenced the class powerpoint
 
     // First get the array size
     int arrSize = arr.size();
