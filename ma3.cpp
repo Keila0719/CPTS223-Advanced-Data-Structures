@@ -157,7 +157,6 @@ public:
     map<string, int> dijkstraShortestPath(const string &start)
     {
         map<string, int> distances;
-        set<string> visitedNodes;
         // Initialize all distances to infinity
         for (const string &city : cities)
         {
@@ -170,6 +169,36 @@ public:
         priority_queue<pair<int, string>, vector<pair<int, string>>, greater<>> priorityQueue;
         // Add the start to start to distance. Since the start to start is itself, it will have distance 0
         priorityQueue.push({0, start});
+
+        // Loop until the priority queue is empty
+        while(!priorityQueue.empty()){
+            // Get the current node information from the top of the priorityQueue
+            auto [distancePQ, city] = priorityQueue.top();
+            // After creating the copy of the top of the priorityQueue, pop it
+            priorityQueue.pop();
+
+            // Check if the distance from the priority queue is greater than the distance from city
+            // This will check if it is an old distance
+            if(distancePQ > distances[city]){
+                //If yes, skip it
+                continue;
+            }
+
+            // We will loop for each edge, the neighbor cities, connected to current city
+            for(const Edge &edge : getNeighbors(city)){
+                // The new distance is found by the shortest distance it took to reach the current city + the distance from current city to the edge
+                int newDist = distances[city] + edge.weight;
+
+                // Check if the new distance shorter than the existing distance
+                if (newDist < distances[edge.destination]){
+                    // If yes, replace the new distance with the old distance
+                    distances[edge.destination] = newDist;
+                    // and push it to the priority queue
+                    priorityQueue.push({newDist, edge.destination});
+                }
+            }
+        }
+        return distances;
     }
 };
 
@@ -234,7 +263,6 @@ int main()
 
     // ========== DIJKSTRA'S ALGORITHM BENCHMARKING ==========
     // TODO: Uncomment the code below after implementing Dijkstra's algorithm
-    /*
     cout << "\n========== DIJKSTRA'S ALGORITHM ==========\n";
     vector<double> dijkstraDurations;
 
@@ -256,7 +284,6 @@ int main()
     }
 
     printStatistics("Dijkstra", dijkstraDurations);
-    */
 
     // Optional: Verify correctness by comparing a sample path
     cout << "\n========== SAMPLE SHORTEST PATH ==========\n";
@@ -285,7 +312,6 @@ int main()
     }
 
     // TODO: After implementing Dijkstra, uncomment to compare results
-    /*
     map<string, int> dijkstraResult = graph.dijkstraShortestPath(sampleStart);
     cout << "\nDijkstra Results:\n";
     for (const string &city : sampleCities)
@@ -321,7 +347,6 @@ int main()
     {
         cout << "\n✓ All shortest path distances match between both algorithms!\n";
     }
-    */
 
     return 0;
 }
