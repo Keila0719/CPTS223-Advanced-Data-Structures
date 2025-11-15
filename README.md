@@ -18,19 +18,19 @@ How to run the code:
 
 1. A comparison of the performance between the brute force and Dijkstra's algorithms based on your experimental results. 
 
-            Based on the experimental results shown in the screenshot, Dijkstra’s algorithm consistently takes less time and was more consistent compared to Brute force algorithm. The average time for Brute force algorithm was 28.709 ms, while the average time for Dijkstra’s algorithm was 8.5158 ms. This shows that the time duration Brute force algorithm took was about 3 times more than Dijkstra’s algorithm. Additionally, the standard deviation for Brute force algorithm was 3.01305 ms, and the Dijkstra’s algorithm was 0.308612 ms. This shows that Dijkstra’s algorithms had a less standard deviation meaning the trial durations were extreamely closer around the average. This shows that the Dijkstra’s algorithm has better consistent performance compared to brute force algorithm. Overall, Dijkstra’s algorithms resulted in a shorter durations and more consistent performance making it be more efficient to find the shortest paths.
+        Based on the experimental results shown in the screenshot, Dijkstra’s algorithm consistently takes less time and was more consistent compared to Brute force algorithm. The average time for Brute force algorithm was 28.709 ms, while the average time for Dijkstra’s algorithm was 8.5158 ms. This shows that the time duration Brute force algorithm took was about 3 times more than Dijkstra’s algorithm. Additionally, the standard deviation for Brute force algorithm was 3.01305 ms, and the Dijkstra’s algorithm was 0.308612 ms. This shows that Dijkstra’s algorithms had a less standard deviation meaning the trial durations were extreamely closer around the average. This shows that the Dijkstra’s algorithm has better consistent performance compared to brute force algorithm. Overall, Dijkstra’s algorithms resulted in a shorter durations and more consistent performance making it be more efficient to find the shortest paths.
 
 2. An explanation of why you think Dijkstra's algorithm significantly outperforms the brute force approach. 
         
-            I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids the redundant work that is unnecessary in the process. However, in Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
+        I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids the redundant work that is unnecessary in the process. However, in Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
 
 3. Any challenges you encountered and how you overcame them. 
         
-            One challenge I faced when I was coding the bruteForceShortestPath function was to find out how to get the Dijkstra’s algorithm to focus only on the shortest path and to avoid doing unnecessary steps. I thought about it for a moment, sketched a sample graph, and followed the graph while pretending to be the program. This visualizing helped me, and I realized that I can add a comparison to check if the edge I’m currently trying to go to had a longer or shorter path than the path that was already found. Like the following:
-                if(distancePQ > distances[city]){
-                    //If yes, skip it
-                    continue;
-                }
-            After adding this comparison, it efficiently routed themselves to skip the unnecessary steps and focused on the shortest path.
+        One challenge I faced when I was coding the bruteForceShortestPath function was to find out how to get the Dijkstra’s algorithm to focus only on the shortest path and to avoid doing unnecessary steps. I thought about it for a moment, sketched a sample graph, and followed the graph while pretending to be the program. This visualizing helped me, and I realized that I can add a comparison to check if the edge I’m currently trying to go to had a longer or shorter path than the path that was already found. Like the following:
+            if(distancePQ > distances[city]){
+                //If yes, skip it
+                continue;
+            }
+        After adding this comparison, it efficiently routed themselves to skip the unnecessary steps and focused on the shortest path.
 
 ---------------------------------------------------------------------
