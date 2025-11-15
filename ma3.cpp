@@ -157,7 +157,7 @@ public:
     map<string, int> dijkstraShortestPath(const string &start)
     {
         map<string, int> distances;
-
+        set<string> visitedNodes;
         // Initialize all distances to infinity
         for (const string &city : cities)
         {
@@ -166,8 +166,10 @@ public:
         distances[start] = 0;
 
         // TODO: Implement Dijkstra's algorithm here
-
-        return distances;
+        // Creating a priority queue (min-heap) so to select the next closest unvisited city
+        priority_queue<pair<int, string>, vector<pair<int, string>>, greater<>> priorityQueue;
+        // Add the start to start to distance. Since the start to start is itself, it will have distance 0
+        priorityQueue.push({0, start});
     }
 };
 
