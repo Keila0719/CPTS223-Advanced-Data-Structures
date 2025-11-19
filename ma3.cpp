@@ -166,14 +166,16 @@ public:
 
         // TODO: Implement Dijkstra's algorithm here
         // Creating a priority queue (min-heap) so to select the next closest unvisited city
-        priority_queue<pair<int, string>, vector<pair<int, string>>, greater<>> priorityQueue;
+        priority_queue<pair<int, string>, vector<pair<int, string>>, greater<pair<int, string>>> priorityQueue;
         // Add the start to start to distance. Since the start to start is itself, it will have distance 0
         priorityQueue.push({0, start});
 
         // Loop until the priority queue is empty
         while(!priorityQueue.empty()){
             // Get the current node information from the top of the priorityQueue
-            auto [distancePQ, city] = priorityQueue.top();
+            pair<int, string> top = priorityQueue.top();
+            int distancePQ = top.first;
+            string city = top.second;
             // After creating the copy of the top of the priorityQueue, pop it
             priorityQueue.pop();
 
