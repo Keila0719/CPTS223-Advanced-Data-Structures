@@ -27,7 +27,7 @@ How to run the code:
 3. Any challenges you encountered and how you overcame them. 
         
         One challenge I faced when I was coding the bruteForceShortestPath function was to find out how to get the Dijkstra’s algorithm to focus only on the shortest path and to avoid doing unnecessary steps. I thought about it for a moment, sketched a sample graph, and followed the graph while pretending to be the program. This visualizing helped me, and I realized that I can add a comparison to check if the edge I’m currently trying to go to had a longer or shorter path than the path that was already found. Like the following:
-            if(distancePQ > distances[city]){
+            if(visited[distances[city]]){
                 //If yes, skip it
                 continue;
             }

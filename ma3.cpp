@@ -157,13 +157,17 @@ public:
     map<string, int> dijkstraShortestPath(const string &start)
     {
         map<string, int> distances;
+        // This is used to track if we visited the cities
+        map<string, bool> visited;
         // Initialize all distances to infinity
         for (const string &city : cities)
         {
+            // initialize all the distances of cities to inf
             distances[city] = INF;
+            // initialize all the bool visited as false for all cities
+            visited[city] = false;
         }
         distances[start] = 0;
-
         // TODO: Implement Dijkstra's algorithm here
         // Creating a priority queue (min-heap) so to select the next closest unvisited city
         priority_queue<pair<int, string>, vector<pair<int, string>>, greater<pair<int, string>>> priorityQueue;
@@ -174,18 +178,19 @@ public:
         while(!priorityQueue.empty()){
             // Get the current node information from the top of the priorityQueue
             pair<int, string> top = priorityQueue.top();
-            int distancePQ = top.first;
+            // get the city from that top
             string city = top.second;
             // After creating the copy of the top of the priorityQueue, pop it
             priorityQueue.pop();
 
             // Check if the distance from the priority queue is greater than the distance from city
-            // This will check if it is an old distance
-            if(distancePQ > distances[city]){
+            // This will check if we already visited the city or not
+            if(visited[city]){
                 //If yes, skip it
                 continue;
             }
-
+            // make it to true to show that we visited
+            visited[city] = true;
             // We will loop for each edge, the neighbor cities, connected to current city
             for(const Edge &edge : getNeighbors(city)){
                 // The new distance is found by the shortest distance it took to reach the current city + the distance from current city to the edge
