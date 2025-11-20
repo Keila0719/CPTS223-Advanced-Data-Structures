@@ -26,11 +26,11 @@ How to run the code:
 
 3. Any challenges you encountered and how you overcame them. 
         
-        One challenge I faced when I was coding the bruteForceShortestPath function was to find out how to get the Dijkstra’s algorithm to focus only on the shortest path and to avoid doing unnecessary steps. I thought about it for a moment, sketched a sample graph, and followed the graph while pretending to be the program. This visualizing helped me, and I realized that I can add a comparison to check if the edge I’m currently trying to go to had a longer or shorter path than the path that was already found. Like the following:
-            if(visited[distances[city]]){
+        One challenge I faced when I was coding the bruteForceShortestPath function was to find out how to get the Dijkstra’s algorithm to focus only on the shortest path and to avoid doing unnecessary steps like re-visiting a city we already visited. I thought about it for a moment, sketched a sample graph, and followed the graph while pretending to be the program. I also revisited the lecture slides shown in class, and I noticed that the example the professor showed us had an array that tracked visited nodes. This made me figure out that I needed to create a way to keep track of cities I already visited. I decided to create map<string, bool> visited; which saves each city and a bool variable that shows whether we already visited that city or not. In addition to that, I wrote:
+            if(visited[city]){
                 //If yes, skip it
                 continue;
             }
-        After adding this comparison, it efficiently routed themselves to skip the unnecessary steps and focused on the shortest path.
+        Which checks if the current city has been visited or not. If it has, it will call continue and skips the current city and goes to the next one. If we have not visited that city, we go find the distance by the operation that is written after this if statement.
 
 ---------------------------------------------------------------------
