@@ -157,7 +157,7 @@ public:
     map<string, int> dijkstraShortestPath(const string &start)
     {
         map<string, int> distances;
-        // This is used to track if we visited the cities
+        // This is used to track if we visited the cities and have already have the shortest path for that city
         map<string, bool> visited;
         // Initialize all distances to infinity
         for (const string &city : cities)
@@ -168,9 +168,11 @@ public:
             visited[city] = false;
         }
         distances[start] = 0;
+
         // TODO: Implement Dijkstra's algorithm here
         // Creating a priority queue (min-heap) so to select the next closest unvisited city
         priority_queue<pair<int, string>, vector<pair<int, string>>, greater<pair<int, string>>> priorityQueue;
+
         // Add the start to start to distance. Since the start to start is itself, it will have distance 0
         priorityQueue.push({0, start});
 
@@ -183,8 +185,7 @@ public:
             // After creating the copy of the top of the priorityQueue, pop it
             priorityQueue.pop();
 
-            // Check if the distance from the priority queue is greater than the distance from city
-            // This will check if we already visited the city or not
+            // This will check if we already visited and found the shortest path for the city or not
             if(visited[city]){
                 //If yes, skip it
                 continue;
