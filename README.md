@@ -18,11 +18,11 @@ How to run the code:
 
 1. A comparison of the performance between the brute force and Dijkstra's algorithms based on your experimental results. 
 
-        Based on the experimental results shown in the screenshot, Dijkstra’s algorithm consistently takes less time and was more consistent compared to Brute force algorithm. The average time for Brute force algorithm was 28.709 ms, while the average time for Dijkstra’s algorithm was 8.5158 ms. This shows that the time duration Brute force algorithm took was about 3 times more than Dijkstra’s algorithm. Additionally, the standard deviation for Brute force algorithm was 3.01305 ms, and the Dijkstra’s algorithm was 0.308612 ms. This shows that Dijkstra’s algorithms had a less standard deviation meaning the trial durations were extreamely closer around the average. This shows that the Dijkstra’s algorithm has better consistent performance compared to brute force algorithm. Overall, Dijkstra’s algorithms resulted in a shorter durations and more consistent performance making it be more efficient to find the shortest paths.
+        Based on the experimental results shown in the screenshot, Dijkstra’s algorithm consistently takes less time and was more consistent compared to Brute force algorithm. The average time for Brute force algorithm was 28.709 ms, while the average time for Dijkstra’s algorithm was 8.5158 ms. This shows that the time duration Brute force algorithm took was about 3 times more than Dijkstra’s algorithm. Additionally, the standard deviation for Brute force algorithm was 3.01305 ms, and the Dijkstra’s algorithm was 0.308612 ms. This shows that Dijkstra’s algorithm had durations that were extremely closer around the average. This shows that the Dijkstra’s algorithm has better consistent performance compared to brute force algorithm. Overall, Dijkstra’s algorithms resulted in a shorter durations and more consistent performance making it be more efficient to find the shortest paths.
 
 2. An explanation of why you think Dijkstra's algorithm significantly outperforms the brute force approach. 
         
-        I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids the redundant work that is unnecessary in the process. However, in Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
+        I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids unnecessary work in the process. In Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
 
 3. Any challenges you encountered and how you overcame them. 
         
@@ -31,6 +31,6 @@ How to run the code:
                 //If yes, skip it
                 continue;
             }
-        Which checks if the current city has found the shortest path. If it has, it will call continue and skips the current city and goes to the next one. If we have not, we go find the shortest distance by the operation that is written after this if statement.
+        Which checks if the current city has been visited. If it has, it will call continue and skips the current city and goes to the next one. If we have not, we go find the shortest distance by the operation that is written after this if statement.
 
 ---------------------------------------------------------------------
