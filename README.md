@@ -22,7 +22,7 @@ How to run the code:
 
 2. An explanation of why you think Dijkstra's algorithm significantly outperforms the brute force approach. 
         
-        I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids unnecessary work in the process. In Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
+        I believe Dijkstra’s algorithm significantly outperforms the Brute force algorithm since it uses priority queue to avoid redundant work unlike how Brute force relax the edges and cities repeatedly until no changes occur. Dijkstra’s algorithm efficiently selects the next city by only choosing the shortest known distance. By doing this, it avoids unnecessary work in the process. n Brute force algorithm, it does the relaxing process which takes more time. Since it doesn’t use priority queues, it doesn’t know which city or path to priorities causing it to have an average duration of 3 times longer than Dijkstra’s algorithms. Therefore, the Dijkstra's algorithm performs more efficiently than the Brute force algorithms.
 
 3. Any challenges you encountered and how you overcame them. 
         
