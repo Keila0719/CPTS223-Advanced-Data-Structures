@@ -20,9 +20,9 @@
 using namespace std;
 
 // TODO: Include your header files here
-// #include "Graph.h"
-// #include "PriorityQueue.h"
-// #include "Hospital.h"
+#include "Graph.h"
+#include "PriorityQueue.h"
+#include "Hospital.h"
 
 // TODO: Define your global data structures here
 // - Graph representing the hospital network
