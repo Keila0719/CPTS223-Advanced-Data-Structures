@@ -20,9 +20,9 @@
 using namespace std;
 
 // TODO: Include your header files here
-#include "Graph.h"
-#include "PriorityQueue.h"
-#include "Hospital.h"
+#include "Graph.hpp"
+#include "PriorityQueue.hpp"
+#include "Hospital.hpp"
 
 // TODO: Define your global data structures here
 // - Graph representing the hospital network
@@ -45,8 +45,28 @@ using namespace std;
  */
 void initializeNetwork() {
     // TODO: Initialize your graph with cities and edges
+    graph.addCity("Pullman");
+    graph.addCity("Moscow");
+    graph.addCity("Colfax");
+    graph.addCity("Lewiston");
+    graph.addCity("Spokane");
+
+    graph.addEdge("Pullman", "Moscow", 8);
+    graph.addEdge("Pullman", "Colfax", 17);
+    graph.addEdge("Pullman", "Lewiston", 30);
+    graph.addEdge("Moscow", "Lewiston", 32);
+    graph.addEdge("Moscow", "Spokane", 85);
+    graph.addEdge("Colfax", "Spokane", 50);
+
     // TODO: Initialize all hospitals as OPEN
+    graph.setHospitalStatus("Pullman", HospitalStatus::OPEN);
+    graph.setHospitalStatus("Moscow", HospitalStatus::OPEN);
+    graph.setHospitalStatus("Colfax", HospitalStatus::OPEN);
+    graph.setHospitalStatus("Lewiston", HospitalStatus::OPEN);
+    graph.setHospitalStatus("Spokane", HospitalStatus::OPEN);
+
     // TODO: If pre-computing shortest paths, do it here using your MA3 Dijkstra's implementation
+    graph.precomputeAllPairsShortestPaths();
     
     cout << "Hospital network initialized." << endl;
 }
@@ -62,16 +82,45 @@ void initializeNetwork() {
  */
 void handleEmergency(const string& name, int severity, const string& city) {
     // TODO: Find the nearest OPEN hospital to the given city
+
+    // 1. Determine nearest OPEN hospital
+    string chosenHospital;
+
     // - If the city's hospital is open, use it
     // - If closed, use Dijkstra's (or pre-computed distances) to find nearest open hospital
+    if (graph.getHospitalStatus(city) == HospitalStatus::OPEN) {
+        chosenHospital = city;
+    }
+    else {
+        // Otherwise find the nearest open hospital using shortest path distances
+        chosenHospital = graph.getNearestOpenHospital(city);
+
+        if (chosenHospital.empty()) {
+            cout << "ERROR: No open hospitals available!" << endl;
+            return;
+        }
+    }
     
     // TODO: Add patient to the hospital's priority queue
     // - Patient should include: name, severity, original city
-    
+
+    // 2. Create the Patient object
+    Patient p(name, severity, city);
+
+    // 3. Add to that hospital's priority queue
+    graph.getHospital(chosenHospital).addPatient(p);
+
     // TODO: Print confirmation message
     // Example: "Patient John Doe (severity 8) from Pullman admitted to Moscow hospital."
-    
-    cout << "TODO: Implement emergency command" << endl;
+
+    // 4. Print confirmation message
+    cout << "Patient " << name 
+         << " (severity " << severity 
+         << ") from " << city 
+         << " admitted to " << chosenHospital 
+         << " hospital." << endl;
+
+    //cout << "TODO: Implement emergency command" << endl;
 }
 
 
@@ -83,15 +132,49 @@ void handleEmergency(const string& name, int severity, const string& city) {
  */
 void handleHospitalClose(const string& city) {
     // TODO: Mark the hospital as CLOSED
+
+    // 1. Mark hospital as CLOSED
+    graph.setHospitalStatus(city, HospitalStatus::CLOSED);
+
+    // Get reference to the closing hospital
+    Hospital& closingHospital = graph.getHospital(city);
+    int transferCount = closingHospital.getPatientCount();
     
+    // 2. If no patients, just print and return
+    if (transferCount == 0) {
+        cout << city << " hospital closed. No patients to transfer." << endl;
+        return;
+    }
+
     // TODO: If hospital has patients, transfer them to nearest open hospital
     // - Find nearest open hospital using Dijkstra's or pre-computed distances
     // - Merge the priority queues (this is where efficient merge is important!)
+
+    // 3. Find nearest open hospital
+    string destination = graph.getNearestOpenHospital(city);
+
+    if (destination.empty()) {
+        cout << "ERROR: No open hospitals available to transfer patients!" << endl;
+        return;
+    }
+
+    Hospital& destHospital = graph.getHospital(destination);
+
+    // 4. Merge the priority queues (pairing heap O(1) merge)
+    destHospital.getQueue().merge(closingHospital.getQueue());
     
+    // 5. Clear old queue (optional)
+    closingHospital.clearPatients();
+
     // TODO: Print confirmation message
     // Example: "Pullman hospital closed. 3 patients transferred to Moscow hospital."
-    
-    cout << "TODO: Implement hospital close command" << endl;
+
+    // 6. Print confirmation
+    cout << city << " hospital closed. "
+         << transferCount << " patients transferred to "
+         << destination << " hospital." << endl;
+
+    //cout << "TODO: Implement hospital close command" << endl;
 }
 
 
@@ -103,11 +186,17 @@ void handleHospitalClose(const string& city) {
  */
 void handleHospitalOpen(const string& city) {
     // TODO: Mark the hospital as OPEN
-    
+
+    // 1. Mark the hospital as OPEN
+    graph.setHospitalStatus(city, HospitalStatus::OPEN);
+
     // TODO: Print confirmation message
     // Example: "Pullman hospital is now open."
+
+    // 2. Print confirmation message
+    cout << city << " hospital is now open." << endl;
     
-    cout << "TODO: Implement hospital open command" << endl;
+    //cout << "TODO: Implement hospital open command" << endl;
 }
 
 
@@ -119,15 +208,37 @@ void handleHospitalOpen(const string& city) {
  */
 void handleTreat(const string& city) {
     // TODO: Check if hospital is open
-    
+
+    // 1. Check if hospital exists and is open
+    Hospital& hospital = graph.getHospital(city);
+
+    if (graph.getHospitalStatus(city) == HospitalStatus::CLOSED) {
+        cout << city << " hospital is currently closed. Cannot treat patients." << endl;
+        return;
+    }
+
     // TODO: Extract highest priority patient from the queue (extractMax)
-    
+    // TODO: Handle edge cases (hospital closed, no patients)
+
+    // 2. Check if there are patients waiting
+    if (hospital.getPatientCount() == 0) {
+        cout << city << " hospital has no patients waiting." << endl;
+        return;
+    }
+
+    // 3. Extract highest priority patient (severity max)
+    Patient p = hospital.getQueue().pop();
+
     // TODO: Print patient information
     // Example: "Treating Alice Smith (severity 9) originally from Pullman at Moscow hospital."
     
-    // TODO: Handle edge cases (hospital closed, no patients)
+    // 4. Print treatment information
+    cout << "Treating " << p.getName() 
+         << " (severity " << p.getSeverity() 
+         << ") originally from " << p.getOriginCity() 
+         << " at " << city << " hospital." << endl;
     
-    cout << "TODO: Implement treat command" << endl;
+    //cout << "TODO: Implement treat command" << endl;
 }
 
 
@@ -144,6 +255,11 @@ void handleTreat(const string& city) {
 void handleStatus() {
     // TODO: Loop through all hospitals
     
+    // Loop through all hospitals in the graph
+    for (const auto& pair : graph.getAllHospitals()) {
+        const string& city = pair.first;
+        const Hospital& hospital = pair.second;
+
     // TODO: For each hospital, display:
     // - Hospital name/city
     // - Status (OPEN or CLOSED)
@@ -155,8 +271,28 @@ void handleStatus() {
     // Status: OPEN
     // Patients Waiting: 2
     // Next Patient: Alice Smith, Severity: 9, From: Pullman
-    
-    cout << "TODO: Implement status command" << endl;
+
+    // Display hospital name/city
+    cout << "Hospital: " << city << endl;
+
+    // Display status
+    HospitalStatus status = graph.getHospitalStatus(city);
+    cout << "Status: " << (status == HospitalStatus::OPEN ? "OPEN" : "CLOSED") << endl;
+
+    // Number of patients waiting
+    int patientCount = hospital.getPatientCount();
+    cout << "Patients Waiting: " << patientCount << endl;
+
+    // Next patient info if any
+    if (patientCount > 0) {
+        const Patient& next = hospital.getQueue().peek();
+        cout << "Next Patient: " << next.getName()
+             << ", Severity: " << next.getSeverity()
+             << ", From: " << next.getOriginCity() << endl;
+    }
+
+    cout << "----------------------------------------" << endl;
+    //cout << "TODO: Implement status command" << endl;
 }
 
 
