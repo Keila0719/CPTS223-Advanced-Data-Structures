@@ -85,17 +85,21 @@ void handleEmergency(const string& name, int severity, const string& city) {
     // TODO: Find the nearest OPEN hospital to the given city
 
     // 1. Determine nearest OPEN hospital
+
+    // Create string variable which later will store the hospital this patient is going
     string chosenHospital;
 
-    // - If the city's hospital is open, use it
+    // - If the inserted city's hospital is open, go there
     // - If closed, use Dijkstra's (or pre-computed distances) to find nearest open hospital
     if (graph.getHospitalStatus(city) == HospitalStatus::OPEN) {
+        // If open, it will set the inserted city name as the hospital this patient is going
         chosenHospital = city;
     }
     else {
         // Otherwise find the nearest open hospital using shortest path distances
         chosenHospital = graph.getNearestOpenHospital(city);
 
+        // If the user inserted an city name that doesn't exist in the map, let the suer know
         if (chosenHospital.empty()) {
             cout << "ERROR: No open hospitals available!" << endl;
             return;
@@ -105,16 +109,14 @@ void handleEmergency(const string& name, int severity, const string& city) {
     // TODO: Add patient to the hospital's priority queue
     // - Patient should include: name, severity, original city
 
-    // 2. Create the Patient object
+    // Create the Patient object
     Patient p(name, severity, city);
 
-    // 3. Add to that hospital's priority queue
+    // Add that patient object we just created into that hospital's priority queue
     graph.getHospital(chosenHospital).addPatient(p);
 
     // TODO: Print confirmation message
     // Example: "Patient John Doe (severity 8) from Pullman admitted to Moscow hospital."
-
-    // 4. Print confirmation message
     cout << "Patient " << name 
          << " (severity " << severity 
          << ") from " << city 
@@ -133,15 +135,14 @@ void handleEmergency(const string& name, int severity, const string& city) {
  */
 void handleHospitalClose(const string& city) {
     // TODO: Mark the hospital as CLOSED
-
-    // 1. Mark hospital as CLOSED
     graph.setHospitalStatus(city, HospitalStatus::CLOSED);
 
-    // Get reference to the closing hospital
+    // Get a reference to that city
     Hospital& closingHospital = graph.getHospital(city);
+    // Get the amount of patient in that city
     int transferCount = closingHospital.getPatientCount();
     
-    // 2. If no patients, just print and return
+    // If there are no patient at that city's hospital, print that no patient transfered following the example given from the professor
     if (transferCount == 0) {
         cout << city << " hospital closed. No patients to transfer." << endl;
         return;
@@ -151,14 +152,16 @@ void handleHospitalClose(const string& city) {
     // - Find nearest open hospital using Dijkstra's or pre-computed distances
     // - Merge the priority queues (this is where efficient merge is important!)
 
-    // 3. Find nearest open hospital
+    // Get the nearest open hospital to the current city and save to destination
     string destination = graph.getNearestOpenHospital(city);
 
+    // If for some reason the variable destination is empty, meaning it wasn't able to get the nearest open hospital, print error message
     if (destination.empty()) {
         cout << "ERROR: No open hospitals available to transfer patients!" << endl;
         return;
     }
 
+    
     Hospital& destHospital = graph.getHospital(destination);
 
     // 4. Merge the priority queues (pairing heap O(1) merge)

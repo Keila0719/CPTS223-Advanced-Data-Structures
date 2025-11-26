@@ -15,19 +15,24 @@ void Graph::addEdge(const string& from, const string& to, int distance) {
     adjList[to].push_back({from, distance}); // undirected
 }
 
-// --- Hospital management ---
+// Getter for the hospital city
 Hospital& Graph::getHospital(const string& city) {
     return hospitals.at(city);
 }
 
 HospitalStatus Graph::getHospitalStatus(const string& city) const {
+    // Store the information under that city name if it exists in the hospitals map
     auto it = hospitals.find(city);
+    // Check if the inserted city exists in the map
     if (it != hospitals.end())
+        // if it does exist, return its status
         return it->second.getStatus();
+    // If the inserted city doesn't exist in the map, return close
     return HospitalStatus::CLOSED; // fallback
 }
 
 void Graph::setHospitalStatus(const string& city, HospitalStatus status) {
+    // setting the status of the city's hospital
     hospitals[city].setStatus(status);
 }
 

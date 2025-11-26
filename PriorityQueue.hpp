@@ -22,15 +22,19 @@ private:
 
     // Merge two pairing heaps
     std::shared_ptr<Node> mergeHeaps(std::shared_ptr<Node> a, std::shared_ptr<Node> b) {
+        // Check if either heaps are empty, if it is, return the other heap root
         if (!a) return b;
         if (!b) return a;
 
         // Max heap: root with larger value stays on top
+        // Currently the b root is on top. CHeck if a is greater and if it is, swap them
         if (b->data < a->data) std::swap(a, b);
 
-        // b becomes first child of a
+        // make the smaller heap, b, as the child of a
         b->sibling = a->child;
         a->child = b;
+
+        // After merging them, return the root of the merged heap
         return a;
     }
 
@@ -64,8 +68,11 @@ public:
 
     // Insert a new element
     void insert(const T& value) {
+        // Create new node with the value information
         std::shared_ptr<Node> newNode = std::make_shared<Node>(value);
+        // Merge the new node with the current heap
         root = mergeHeaps(root, newNode);
+        // After merge increase the heap size since new node is added
         heapSize++;
     }
 
