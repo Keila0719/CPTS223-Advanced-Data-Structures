@@ -93,9 +93,13 @@ public:
 
     // Merge another priority queue
     void merge(PriorityQueue<T>& other) {
+        // get the root of the combined heaps
         root = mergeHeaps(root, other.root);
+        // increase heap size
         heapSize += other.heapSize;
+        // since the heaps are merged, make the other root nullptr, meaning it's empty
         other.root = nullptr;
+        // Since it's empty, make the size to 0
         other.heapSize = 0;
     }
 

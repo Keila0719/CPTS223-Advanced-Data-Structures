@@ -161,19 +161,17 @@ void handleHospitalClose(const string& city) {
         return;
     }
 
-    
+    // Get the information of the hospital at destination, the nearest open hospital
     Hospital& destHospital = graph.getHospital(destination);
 
-    // 4. Merge the priority queues (pairing heap O(1) merge)
+    // Merge the patient waiting, the priority queues
     destHospital.getQueue().merge(closingHospital.getQueue());
     
-    // 5. Clear old queue (optional)
+    // After merging the priority queues, clear the old priority queue
     closingHospital.clearPatients();
 
     // TODO: Print confirmation message
     // Example: "Pullman hospital closed. 3 patients transferred to Moscow hospital."
-
-    // 6. Print confirmation
     cout << city << " hospital closed. "
          << transferCount << " patients transferred to "
          << destination << " hospital." << endl;
@@ -190,14 +188,10 @@ void handleHospitalClose(const string& city) {
  */
 void handleHospitalOpen(const string& city) {
     // TODO: Mark the hospital as OPEN
-
-    // 1. Mark the hospital as OPEN
     graph.setHospitalStatus(city, HospitalStatus::OPEN);
 
     // TODO: Print confirmation message
     // Example: "Pullman hospital is now open."
-
-    // 2. Print confirmation message
     cout << city << " hospital is now open." << endl;
     
     //cout << "TODO: Implement hospital open command" << endl;
@@ -212,31 +206,31 @@ void handleHospitalOpen(const string& city) {
  */
 void handleTreat(const string& city) {
     // TODO: Check if hospital is open
-
-    // 1. Check if hospital exists and is open
+    // get the city's hospital
     Hospital& hospital = graph.getHospital(city);
 
-    if (graph.getHospitalStatus(city) == HospitalStatus::CLOSED) {
-        cout << city << " hospital is currently closed. Cannot treat patients." << endl;
-        return;
-    }
 
     // TODO: Extract highest priority patient from the queue (extractMax)
     // TODO: Handle edge cases (hospital closed, no patients)
-
-    // 2. Check if there are patients waiting
+    
+    // Check if the hospital is closed or open
+    if (graph.getHospitalStatus(city) == HospitalStatus::CLOSED) {
+        // If closed, let the user know by printing a message
+        cout << city << " hospital is currently closed. Cannot treat patients." << endl;
+        return;
+    }
+    // Check if there are no patients
     if (hospital.getPatientCount() == 0) {
+        // If there are no patient, let the user know by printing a message
         cout << city << " hospital has no patients waiting." << endl;
         return;
     }
 
-    // 3. Extract highest priority patient (severity max)
+    // Get the highest priority patient, severity max
     Patient p = hospital.getQueue().pop();
 
     // TODO: Print patient information
     // Example: "Treating Alice Smith (severity 9) originally from Pullman at Moscow hospital."
-    
-    // 4. Print treatment information
     cout << "Treating " << p.getName() 
          << " (severity " << p.getSeverity() 
          << ") originally from " << p.getOriginCity() 
@@ -258,18 +252,17 @@ void handleTreat(const string& city) {
  */
 void handleStatus() {
     // TODO: Loop through all hospitals
-    
-    // Loop through all hospitals in the graph
     for (const auto& pair : graph.getAllHospitals()) {
-        const string& city = pair.first;
-        const Hospital& hospital = pair.second;
-
         // TODO: For each hospital, display:
         // - Hospital name/city
         // - Status (OPEN or CLOSED)
         // - Number of patients waiting
         // - If patients waiting, show next patient (highest priority)
         
+        // Get the current's city name and hospital information
+        const string& city = pair.first;
+        const Hospital& hospital = pair.second;
+
         // Example output format:
         // Hospital: Pullman, WA
         // Status: OPEN
@@ -279,19 +272,16 @@ void handleStatus() {
         // Display hospital name/city
         cout << "Hospital: " << city << endl;
 
-        // Display status
         // Get the hospital status and save it into status
         HospitalStatus status = graph.getHospitalStatus(city);
-        // Checks if the HospitalStatus is OPEN, if yes it will print "OPEN" if not it will print "CLOSE"
+        // Checks if that hospital is open or closed
         cout << "Status: " << (status == HospitalStatus::OPEN ? "OPEN" : "CLOSED") << endl;
 
-        // Number of patients waiting
-        // Gets the number of patient who are waiting at that hospital
+        // Gets the number of patient waiting at that hospital
         int patientCount = hospital.getPatientCount();
         // Display number of patients
         cout << "Patients Waiting: " << patientCount << endl;
 
-        // Next patient info if any
         // If there are any patient waiting, print their informations
         if (patientCount > 0) {
             const Patient& next = hospital.getQueue().peek();

@@ -15,7 +15,7 @@ void Graph::addEdge(const string& from, const string& to, int distance) {
     adjList[to].push_back({from, distance}); // undirected
 }
 
-// Getter for the hospital city
+// Getter for the city's hospital
 Hospital& Graph::getHospital(const string& city) {
     return hospitals.at(city);
 }
@@ -36,6 +36,7 @@ void Graph::setHospitalStatus(const string& city, HospitalStatus status) {
     hospitals[city].setStatus(status);
 }
 
+// Getter to get all the hospital
 map<string, Hospital>& Graph::getAllHospitals() {
     return hospitals;
 }
