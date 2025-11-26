@@ -1,58 +1,38 @@
-#ifndef HOSPITAL_H
-#define HOSPITAL_H
+#ifndef HOSPITAL_HPP
+#define HOSPITAL_HPP
 
 #include <string>
-#include "pairing_heap.hpp"   // your mergeable priority queue
-// or whatever your heap file is named
+#include "PriorityQueue.hpp"
+#include "Patient.hpp"
 
-struct Patient {
-    std::string name;
-    int severity;
-    std::string originCity; // where emergency occurred
-
-    Patient() = default;
-    Patient(std::string n, int s, std::string c)
-        : name(n), severity(s), originCity(c) {}
-};
-
-// Comparison function for max-heap
-// Higher severity = higher priority
-struct PatientCompare {
-    bool operator()(const Patient& a, const Patient& b) const {
-        return a.severity < b.severity;
-    }
-};
+enum class HospitalStatus { OPEN, CLOSED };
 
 class Hospital {
 private:
-    std::string city;                // Hospital location
-    bool isOpen;                     // Status: open/closed
-    PairingHeap<Patient, PatientCompare> queue;   // patient priority queue
+    std::string name;
+    HospitalStatus status;
+    PriorityQueue<Patient> patientQueue;
 
 public:
     // Constructors
-    Hospital();
-    Hospital(const std::string& cityName);
+    Hospital() = default;
+    Hospital(const std::string& cityName) 
+        : name(cityName), status(HospitalStatus::OPEN) {}
 
-    // Getters
-    std::string getCity() const;
-    bool getStatus() const;
+    // Accessors
+    std::string getName() const { return name; }
+    HospitalStatus getStatus() const { return status; }
+    void setStatus(HospitalStatus s) { status = s; }
 
-    // Set status
-    void open();
-    void close();
+    int getPatientCount() const { return patientQueue.size(); }
+    PriorityQueue<Patient>& getQueue() { return patientQueue; }
+    const PriorityQueue<Patient>& getQueue() const { return patientQueue; }
 
-    // Queue operations
-    void addPatient(const Patient& p);               // insert
-    bool hasPatients() const;                       // empty?
-    Patient peekNext() const;                       // get max
-    Patient treatNext();                            // extract max
-
-    // Merge queues (called when a hospital closes)
-    void mergeQueue(Hospital& other);               // merge with another hospital's queue
-
-    int patientCount() const;                       // number of patients
-
+    // Operations
+    void addPatient(const Patient& p) { patientQueue.insert(p); }
+    Patient treatPatient() { return patientQueue.pop(); }
+    void mergePatients(Hospital& other) { patientQueue.merge(other.patientQueue); }
+    void clearPatients() { patientQueue.clear(); }
 };
 
 #endif

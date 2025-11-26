@@ -23,6 +23,7 @@ using namespace std;
 #include "Graph.hpp"
 #include "PriorityQueue.hpp"
 #include "Hospital.hpp"
+Graph graph;
 
 // TODO: Define your global data structures here
 // - Graph representing the hospital network
@@ -260,41 +261,46 @@ void handleStatus() {
         const string& city = pair.first;
         const Hospital& hospital = pair.second;
 
-    // TODO: For each hospital, display:
-    // - Hospital name/city
-    // - Status (OPEN or CLOSED)
-    // - Number of patients waiting
-    // - If patients waiting, show next patient (highest priority)
-    
-    // Example output format:
-    // Hospital: Pullman, WA
-    // Status: OPEN
-    // Patients Waiting: 2
-    // Next Patient: Alice Smith, Severity: 9, From: Pullman
+        // TODO: For each hospital, display:
+        // - Hospital name/city
+        // - Status (OPEN or CLOSED)
+        // - Number of patients waiting
+        // - If patients waiting, show next patient (highest priority)
+        
+        // Example output format:
+        // Hospital: Pullman, WA
+        // Status: OPEN
+        // Patients Waiting: 2
+        // Next Patient: Alice Smith, Severity: 9, From: Pullman
 
-    // Display hospital name/city
-    cout << "Hospital: " << city << endl;
+        // Display hospital name/city
+        cout << "Hospital: " << city << endl;
 
-    // Display status
-    HospitalStatus status = graph.getHospitalStatus(city);
-    cout << "Status: " << (status == HospitalStatus::OPEN ? "OPEN" : "CLOSED") << endl;
+        // Display status
+        // Get the hospital status and save it into status
+        HospitalStatus status = graph.getHospitalStatus(city);
+        // Checks if the HospitalStatus is OPEN, if yes it will print "OPEN" if not it will print "CLOSE"
+        cout << "Status: " << (status == HospitalStatus::OPEN ? "OPEN" : "CLOSED") << endl;
 
-    // Number of patients waiting
-    int patientCount = hospital.getPatientCount();
-    cout << "Patients Waiting: " << patientCount << endl;
+        // Number of patients waiting
+        // Gets the number of patient who are waiting at that hospital
+        int patientCount = hospital.getPatientCount();
+        // Display number of patients
+        cout << "Patients Waiting: " << patientCount << endl;
 
-    // Next patient info if any
-    if (patientCount > 0) {
-        const Patient& next = hospital.getQueue().peek();
-        cout << "Next Patient: " << next.getName()
-             << ", Severity: " << next.getSeverity()
-             << ", From: " << next.getOriginCity() << endl;
+        // Next patient info if any
+        // If there are any patient waiting, print their informations
+        if (patientCount > 0) {
+            const Patient& next = hospital.getQueue().peek();
+            cout << "Next Patient: " << next.getName()
+                << ", Severity: " << next.getSeverity()
+                << ", From: " << next.getOriginCity() << endl;
+        }
+
+        cout << "----------------------------------------" << endl;
+        //cout << "TODO: Implement status command" << endl;
     }
-
-    cout << "----------------------------------------" << endl;
-    //cout << "TODO: Implement status command" << endl;
 }
-
 
 /*
  * Parse and execute a command from user input.
