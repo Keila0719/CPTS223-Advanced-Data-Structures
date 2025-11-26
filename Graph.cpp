@@ -31,6 +31,7 @@ HospitalStatus Graph::getHospitalStatus(const string& city) const {
     return HospitalStatus::CLOSED; // fallback
 }
 
+// Setter for hospital status
 void Graph::setHospitalStatus(const string& city, HospitalStatus status) {
     // setting the status of the city's hospital
     hospitals[city].setStatus(status);
@@ -41,6 +42,7 @@ map<string, Hospital>& Graph::getAllHospitals() {
     return hospitals;
 }
 
+// Getter to get neighboring city
 vector<Edge> Graph::getNeighbors(const string &city) const
 {
     auto it = adjList.find(city);

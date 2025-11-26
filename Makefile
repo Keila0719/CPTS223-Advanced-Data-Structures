@@ -1,30 +1,19 @@
-# Compiler and flags
+# Compiler
 CXX = g++
-CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude
+CXXFLAGS = -std=c++11 -Wall
 
-# Output executable name
+# Executable name
 TARGET = emergency_system
 
 # Source files
-SRCS = src/main.cpp src/Graph.cpp src/Hospital.cpp
+SRCS = main.cpp Graph.cpp Hospital.cpp
 
-# Object files (same names but .o)
-OBJS = $(SRCS:.cpp=.o)
-
-# Default rule
+# Build rule
 all: $(TARGET)
 
-# Link objects into executable
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+$(TARGET):
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS)
 
-# Compile each .cpp into .o
-src/%.o: src/%.cpp include/Graph.h include/Hospital.h include/PriorityQueue.hpp include/pairing_heap.hpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-# Remove build files
+# Clean
 clean:
-	rm -f src/*.o $(TARGET)
-
-# PHONY targets (not real files)
-.PHONY: clean all
+	rm -f $(TARGET)
