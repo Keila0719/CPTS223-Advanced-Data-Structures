@@ -85,10 +85,14 @@ void initializeNetwork() {
  * @param city - City where emergency occurred
  */
 void handleEmergency(const string& name, int severity, const string& city) {
+    // First check if that city exists or not
+    if(!graph.hasHospital(city)){
+        // If the hospital doesn't exist, let the user know
+        cout << city << " does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
+        return;
+    }
+    
     // TODO: Find the nearest OPEN hospital to the given city
-
-    // 1. Determine nearest OPEN hospital
-
     // Create string variable which later will store the hospital this patient is going
     string chosenHospital;
 
@@ -143,7 +147,7 @@ void handleHospitalClose(const string& city) {
         cout << city << " does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
         return; 
     }
-    
+
     // TODO: Mark the hospital as CLOSED
     graph.setHospitalStatus(city, HospitalStatus::CLOSED);
 
