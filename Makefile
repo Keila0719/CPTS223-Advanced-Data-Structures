@@ -6,7 +6,7 @@ CXXFLAGS = -std=c++11 -Wall
 TARGET = emergency_system
 
 # Source files
-SRCS = main.cpp Graph.cpp Hospital.cpp
+SRCS = main.cpp Graph.cpp
 
 # Build rule
 all: $(TARGET)

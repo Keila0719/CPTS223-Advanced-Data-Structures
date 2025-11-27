@@ -5,14 +5,22 @@
 
 const int INF = numeric_limits<int>::max();
 
+//
 void Graph::addCity(const string& name) {
     adjList[name] = vector<Edge>(); // initialize empty adjacency list
     hospitals[name] = Hospital(name);
 }
 
+//
 void Graph::addEdge(const string& from, const string& to, int distance) {
+    // Add which cities are adjacent to which cities and the distance between them
     adjList[from].push_back({to, distance});
     adjList[to].push_back({from, distance}); // undirected
+}
+
+// This checks if the hospital 
+bool Graph::hasHospital(const string& city) const {
+    return hospitals.find(city) != hospitals.end();
 }
 
 // Getter for the city's hospital
@@ -20,6 +28,7 @@ Hospital& Graph::getHospital(const string& city) {
     return hospitals.at(city);
 }
 
+// Getter to get the hospital status
 HospitalStatus Graph::getHospitalStatus(const string& city) const {
     // Store the information under that city name if it exists in the hospitals map
     auto it = hospitals.find(city);
@@ -111,39 +120,44 @@ map<string, int> Graph::dijkstra(const string& start, const vector<string>& clos
     return distances;
 }
 
-// --- Precompute shortest paths for all cities ---
+// Precompute shortest paths for all cities
 void Graph::precomputeAllPairsShortestPaths() {
     for (const auto& pair : adjList) {
+        // get the city from the current pair
         string city = pair.first;
+        // find the shortest past for each adjacent cities from the current city
         shortestPaths[city] = dijkstra(city);
     }
 }
 
-// --- Find nearest open hospital ---
+// This allows to get the nearest open hospital to city
 string Graph::getNearestOpenHospital(const string& city) const {
-    string nearest;
-    int minDist = INF;
+    // Get the distance paths from city to other cities from shortestPath
+    auto dist = shortestPaths.at(city);  
 
-    for (const auto& pair : hospitals) {
-        const string& hospCity = pair.first;
-        const Hospital& hosp = pair.second;
+    string nearest = "";
+    int bestDistance = 0;     // will be replaced on first hit
+    bool found = false;       // tracks if we found ANY open hospital
 
-        if (hosp.getStatus() != HospitalStatus::OPEN) continue;
-        if (city == hospCity) return city; // local hospital is open
-
-        int distance = INF;
-        auto it1 = shortestPaths.find(city);
-        if (it1 != shortestPaths.end()) {
-            auto it2 = it1->second.find(hospCity);
-            if (it2 != it1->second.end())
-                distance = it2->second;
-        }
-
-        if (distance < minDist) {
-            minDist = distance;
-            nearest = hospCity;
+    // Check which open hospital from city has the shortest path
+    for (const auto& pair : dist) {
+        const string& hospital = pair.first;   // key
+        int d = pair.second;                   // value
+        // Check if the current hospital is open
+        if (getHospitalStatus(hospital) == HospitalStatus::OPEN) {
+            // If it's the first open city, save the information into nearest and bestDistance so we can do comparison
+            if (!found) {
+                nearest = hospital;
+                bestDistance = d;
+                // Make found to true to indicate there is at least one open hospital
+                found = true;
+            } else if (d < bestDistance) { // Do comparison, compare the distances to find the shortest distance
+                // If the current hospital is shorter than the previously saved information, update information
+                nearest = hospital;
+                bestDistance = d;
+            }
         }
     }
-
-    return nearest; // returns empty string if no open hospitals
+    // return the nearest open hospital
+    return nearest;   // empty string if none found
 }

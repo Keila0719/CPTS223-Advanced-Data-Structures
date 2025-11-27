@@ -28,6 +28,7 @@ public:
     void addEdge(const string& from, const string& to, int distance);
 
     // --- Hospital management ---
+    bool hasHospital(const string &city) const;
     Hospital& getHospital(const string& city);
     HospitalStatus getHospitalStatus(const string& city) const;
     void setHospitalStatus(const string& city, HospitalStatus status);

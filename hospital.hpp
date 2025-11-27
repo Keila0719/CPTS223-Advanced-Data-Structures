@@ -23,7 +23,6 @@ public:
     std::string getName() const { return name; }
     HospitalStatus getStatus() const { return status; }
     void setStatus(HospitalStatus s) { status = s; }
-
     int getPatientCount() const { return patientQueue.size(); }
     PriorityQueue<Patient>& getQueue() { return patientQueue; }
     const PriorityQueue<Patient>& getQueue() const { return patientQueue; }

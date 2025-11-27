@@ -46,12 +46,15 @@ Graph graph;
  */
 void initializeNetwork() {
     // TODO: Initialize your graph with cities and edges
+
+    // First initializing my cities
     graph.addCity("Pullman");
     graph.addCity("Moscow");
     graph.addCity("Colfax");
     graph.addCity("Lewiston");
     graph.addCity("Spokane");
 
+    // Next creating edges that connects the cities I made with the distance between them
     graph.addEdge("Pullman", "Moscow", 8);
     graph.addEdge("Pullman", "Colfax", 17);
     graph.addEdge("Pullman", "Lewiston", 30);
@@ -69,7 +72,7 @@ void initializeNetwork() {
     // TODO: If pre-computing shortest paths, do it here using your MA3 Dijkstra's implementation
     graph.precomputeAllPairsShortestPaths();
     
-    cout << "Hospital network initialized." << endl;
+    //cout << "Hospital network initialized." << endl;
 }
 
 
@@ -134,6 +137,13 @@ void handleEmergency(const string& name, int severity, const string& city) {
  * @param city - City whose hospital to close
  */
 void handleHospitalClose(const string& city) {
+    // first check if that city exists
+    if(!graph.hasHospital(city)){
+        // If it doesn't exist, let the user know
+        cout << city << " does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
+        return; 
+    }
+    
     // TODO: Mark the hospital as CLOSED
     graph.setHospitalStatus(city, HospitalStatus::CLOSED);
 

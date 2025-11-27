@@ -66,6 +66,7 @@ private:
 public:
     PriorityQueue() : root(nullptr), heapSize(0) {}
 
+    //
     // Insert a new element
     void insert(const T& value) {
         // Create new node with the value information
