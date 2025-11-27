@@ -27,9 +27,8 @@ private:
         if (!b) return a;
 
         // Max heap: root with larger value stays on top
-        // Currently the b root is on top. CHeck if a is greater and if it is, swap them
-        if (b->data < a->data) std::swap(a, b);
-
+        // Check if a or b is greater
+        if (a->data < b->data) std::swap(a, b);
         // make the smaller heap, b, as the child of a
         b->sibling = a->child;
         a->child = b;
