@@ -88,7 +88,7 @@ void handleEmergency(const string& name, int severity, const string& city) {
     // First check if that city exists or not
     if(!graph.hasHospital(city)){
         // If the hospital doesn't exist, let the user know
-        cout << city << " does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
+        cout << city << " Error: Does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
         return;
     }
     
@@ -106,9 +106,9 @@ void handleEmergency(const string& name, int severity, const string& city) {
         // Otherwise find the nearest open hospital using shortest path distances
         chosenHospital = graph.getNearestOpenHospital(city);
 
-        // If the user inserted an city name that doesn't exist in the map, let the suer know
-        if (chosenHospital.empty()) {
-            cout << "ERROR: No open hospitals available!" << endl;
+        //If there are no open hospitals, we will let the user know
+        if (chosenHospital.empty()) { 
+            cout << "ERROR: No open hospitals available to transfer patients!" << endl;
             return;
         }
     }
@@ -171,7 +171,12 @@ void handleHospitalClose(const string& city) {
 
     // If for some reason the variable destination is empty, meaning it wasn't able to get the nearest open hospital, print error message
     if (destination.empty()) {
-        cout << "ERROR: No open hospitals available to transfer patients!" << endl;
+        // If there are no other hospital open, we will kick all the patients in the last hospital 
+        Hospital& hospital = graph.getHospital(city);
+        while(hospital.getPatientCount() > 0){
+                Patient p = hospital.getQueue().pop();
+            }
+            cout << "No open hospital available so patients are kicked out" << endl;
         return;
     }
 

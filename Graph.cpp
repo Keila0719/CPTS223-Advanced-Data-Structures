@@ -159,5 +159,5 @@ string Graph::getNearestOpenHospital(const string& city) const {
         }
     }
     // return the nearest open hospital
-    return nearest;   // empty string if none found
+    return nearest;   
 }
