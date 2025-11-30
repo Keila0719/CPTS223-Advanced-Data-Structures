@@ -39,17 +39,22 @@ private:
 
     // Merge list of siblings (used after pop)
     std::shared_ptr<Node> mergeSiblings(std::shared_ptr<Node> first) {
+        // If either sibling is empty, return the first
         if (!first || !first->sibling) return first;
 
         std::vector<std::shared_ptr<Node>> treeArray;
+        //
         while (first) {
+            //get the root of the first sibling
             std::shared_ptr<Node> a = first;
+            // get the root of the other sibling
             std::shared_ptr<Node> b = first->sibling;
+            // If b exists, we will skip b to the next pair, If b is nullptr, we will set first to be nullptr meaning we are shifting
             first = (b ? b->sibling : nullptr);
-
+            //This is to avoid merging the full list
             a->sibling = nullptr;
             if (b) b->sibling = nullptr;
-
+            // We will merge each sibling and put it back to the tree array
             treeArray.push_back(mergeHeaps(a, b));
         }
 
@@ -78,10 +83,15 @@ public:
 
     // Extract max element
     T pop() {
+        // Check if the root is empty or not
         if (!root) throw std::runtime_error("PriorityQueue is empty.");
+        // store the root data into maxVal
         T maxVal = root->data;
+        // We are going to merge the sibling and shift them one step
         root = mergeSiblings(root->child);
+        // Since we pop a queue, we are decreasing by one
         heapSize--;
+        // returning the root of the priority queue
         return maxVal;
     }
 

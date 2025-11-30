@@ -144,7 +144,7 @@ void handleHospitalClose(const string& city) {
     // first check if that city exists
     if(!graph.hasHospital(city)){
         // If it doesn't exist, let the user know
-        cout << city << " does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
+        cout << city << "Error: Does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
         return; 
     }
 
@@ -224,6 +224,13 @@ void handleHospitalOpen(const string& city) {
  * @param city - City whose hospital should treat next patient
  */
 void handleTreat(const string& city) {
+    // first check if that city exists
+    if(!graph.hasHospital(city)){
+        // If it doesn't exist, let the user know
+        cout << city << "Error: Does not exist in the map. It is case sensitive, make sure to enter the city that exists in the map." << endl;
+        return; 
+    }
+    
     // TODO: Check if hospital is open
     // get the city's hospital
     Hospital& hospital = graph.getHospital(city);
