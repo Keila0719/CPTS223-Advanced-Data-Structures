@@ -25,11 +25,9 @@ Create a README.md file documenting your design decisions, AI tool usage (where 
         
             o	Main.cpp: For the main file functions, I asked AI to create the basic shape of what will happen and after the AI was able to create the general operation of each function, I edited the functions so it will deal with each edge case that I stated later in this readme file.
         
-            o	pairingHeap.hpp: I asked Ai to create functions like merges and some helpful operations like pop, peek, clear, and others that I will use in other functions when dealing with heap. When I asked the AI to create the merge functions, it created a min heap, so I needed to adjust that to be max heap.
+            o	PriorityQueue.hpp: I asked Ai to create functions like merges and some helpful operations like pop, peek, clear, and others that I will use in other functions when dealing with priorityQueue/heap. When I asked the AI to create the merge functions, it created a min heap, so I needed to adjust that to be max.
         
             o	Patient.hpp: This was similar to Hospital.hpp where most of them were tedious functions like constructors, accessors, and operators, so I asked the AI to help me create these functions.
-        
-            o	PriorityQueue.hpp: Similar to pairingHeap file, I asked Ai to create functions like merge and helpful operations like insert, pop, peek, and others that I would use in other functions.
         
             o	When asking the AI, there were some things that they used that I didn’t know what they were, so I changed those parts to the code that I understood, or I searched online to understand what those codes do.
 

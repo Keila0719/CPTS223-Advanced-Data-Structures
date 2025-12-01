@@ -12,7 +12,6 @@ private:
 public:
     // Constructors
     Patient() = default;
-    //
     Patient(const std::string& n, int s, const std::string& city)
         : name(n), severity(s), originCity(city) {}
 
