@@ -1,1 +1,1 @@
-# CPTS223-Advanced-Data-Structures-C-C-
+# CPTS223-Advanced-Data-Structures
